@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>שתל–פינקהוף: ארכיון מחקר אינטראקטיבי</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --paper: #fffdfa;
+      --ink: #1f1b18;
+      --muted: #6a6158;
+      --line: #d7ccc1;
+      --accent: #6d4c41;
+      --documented-bg: #e8f4ec;
+      --documented-ink: #1d5e33;
+      --unverified-bg: #fff3da;
+      --unverified-ink: #865200;
+      --conflict-bg: #fde7e7;
+      --conflict-ink: #7a1f1f;
+      --focus: #1f6feb;
+      --shadow: 0 8px 22px rgba(38, 28, 19, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans Hebrew", "Rubik", "Assistant", Arial, sans-serif; }
+    body { line-height: 1.65; }
+
+    a { color: #0e4f8a; text-decoration-thickness: 1px; text-underline-offset: 3px; word-break: break-word; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    header {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.2rem;
+      margin-block: 0.8rem 1rem;
+    }
+
+    h1 { margin: 0 0 .45rem; font-size: clamp(1.45rem, 3vw, 2rem); }
+    h2 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2.3vw, 1.45rem); }
+    h3 { margin: 0 0 .4rem; font-size: 1.03rem; }
+    p { margin: 0 0 .8rem; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: .8rem;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: .36rem .78rem;
+      text-decoration: none;
+      color: #3a2f28;
+      font-weight: 600;
+      font-size: .94rem;
+    }
+    nav a:hover { border-color: #bca690; }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: .6rem;
+      margin-top: .85rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+      padding: .22rem .58rem;
+      white-space: nowrap;
+    }
+    .badge-documented { background: var(--documented-bg); color: var(--documented-ink); }
+    .badge-unverified { background: var(--unverified-bg); color: var(--unverified-ink); }
+    .badge-conflict { background: var(--conflict-bg); color: var(--conflict-ink); }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      overflow-x: clip;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.3fr .9fr;
+      gap: .9rem;
+    }
+
+    .family-block { margin-bottom: 1rem; }
+    .family-block:last-child { margin-bottom: 0; }
+
+    .group-title {
+      margin-bottom: .45rem;
+      color: #4a3e34;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .tree-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: .45rem;
+    }
+
+    .node {
+      border: 1px solid #bcae9f;
+      background: #fff;
+      color: #2f241d;
+      border-radius: 12px;
+      padding: .5rem .62rem;
+      min-width: 138px;
+      text-align: right;
+      cursor: pointer;
+      font: inherit;
+      font-size: .92rem;
+      box-shadow: 0 2px 6px rgba(25, 16, 11, 0.06);
+    }
+
+    .node:hover { background: #fff8f1; }
+    .node:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .node.active {
+      border-color: #7b5d46;
+      background: #fff2e4;
+    }
+
+    .node small { display: block; color: var(--muted); font-size: .78rem; }
+
+    .inline-note {
+      font-size: .86rem;
+      color: #5b5149;
+      margin-bottom: .5rem;
+    }
+
+    .person-panel {
+      border: 1px solid #d5c6b6;
+      border-radius: 12px;
+      padding: .8rem;
+      background: #fff;
+      min-height: 220px;
+    }
+
+    .person-panel h3 { margin-bottom: .25rem; }
+    .person-meta { color: var(--muted); font-size: .9rem; margin-bottom: .45rem; }
+
+    .citations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-top: .55rem;
+    }
+
+    .ref-link {
+      border: 1px solid #bfcbc9;
+      background: #eef8f7;
+      color: #174f5e;
+      padding: .15rem .46rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .8rem;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: .55rem;
+      margin-bottom: .75rem;
+    }
+
+    label span { display: block; font-size: .87rem; margin-bottom: .15rem; color: #5d5148; }
+
+    select, input[type="search"] {
+      width: 100%;
+      border: 1px solid #c8b7a5;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      padding: .48rem .58rem;
+      font: inherit;
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: .55rem;
+    }
+
+    .timeline-item {
+      width: 100%;
+      border: 1px solid #ccb9a5;
+      border-radius: 11px;
+      background: #fff;
+      text-align: right;
+      padding: .55rem .65rem;
+      cursor: pointer;
+      font: inherit;
+      color: #2f241d;
+    }
+    .timeline-item:hover { background: #fff8ef; }
+    .timeline-item.active { border-color: #7b5d46; background: #fff0dd; }
+    .timeline-item .meta { font-size: .83rem; color: #5f544b; }
+
+    .timeline-detail {
+      margin-top: .8rem;
+      border: 1px solid #d5c6b6;
+      border-radius: 12px;
+      background: #fff;
+      padding: .75rem;
+    }
+
+    details {
+      border: 1px solid #d9c9b8;
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: .65rem;
+      overflow: clip;
+    }
+    summary {
+      cursor: pointer;
+      padding: .6rem .72rem;
+      font-weight: 700;
+      background: #fff8f1;
+    }
+    details > div { padding: .65rem .72rem .8rem; }
+
+    .figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: .65rem;
+    }
+
+    .figure {
+      border: 1px solid #d8c8b8;
+      border-radius: 12px;
+      background: #fff;
+      padding: .7rem;
+    }
+
+    .source-controls {
+      display: grid;
+      grid-template-columns: 1fr minmax(150px, 200px);
+      gap: .6rem;
+      margin-bottom: .7rem;
+    }
+
+    .source-list {
+      display: grid;
+      gap: .55rem;
+    }
+
+    .source-item {
+      border: 1px solid #d7c7b6;
+      border-radius: 12px;
+      background: #fff;
+      padding: .6rem;
+      scroll-margin-top: 85px;
+    }
+
+    .source-item mark {
+      background: #ffe8a3;
+      color: inherit;
+      padding: 0 .1rem;
+    }
+
+    .source-id {
+      display: inline-flex;
+      min-width: 2.1rem;
+      justify-content: center;
+      font-weight: 800;
+      border: 1px solid #c8b8a6;
+      border-radius: 8px;
+      background: #faf4ed;
+      padding-inline: .35rem;
+      margin-inline-start: .4rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+
+    footer {
+      font-size: .84rem;
+      color: #5b524a;
+      margin: .55rem 0 1.2rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .split { grid-template-columns: 1fr; }
+      .source-controls { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>שתל–פינקהוף: ארכיון מחקר אינטראקטיבי</h1>
+      <p>
+        ארכיון תצוגה המבוסס על דוח המחקר שסופק בלבד. אין כאן השלמות גנאלוגיות חדשות.
+        כל טענה מסומנת לפי דרגת ודאות ונקשרת למקור.
+      </p>
+      <div class="legend" aria-label="מקרא דרגת ודאות">
+        <div><span class="badge badge-documented">מתועד</span> נתמך במקור/ות מפורש/ים.</div>
+        <div><span class="badge badge-unverified">משפחתי/לא אומת</span> מידע שנמסר אך חסר לו אימות מסמך פומבי מלא.</div>
+        <div><span class="badge badge-conflict">סתירה</span> מקורות שונים מציגים נתונים מתנגשים.</div>
+      </div>
+      <nav aria-label="ניווט מהיר">
+        <a href="#tree">עץ משפחה לחיץ</a>
+        <a href="#timeline">ציר זמן</a>
+        <a href="#shoah">פרק השואה</a>
+        <a href="#figures">דמויות, עלייה ורפואה</a>
+        <a href="#sources">אינדקס מקורות</a>
+      </nav>
+    </header>
+
+    <section id="tree" class="card" aria-labelledby="tree-title">
+      <h2 id="tree-title">עץ משפחה לחיץ</h2>
+      <p class="inline-note">
+        לחץ על דמות לקבלת כרטיס מידע וקישורי אסמכתא. לגבי נחמיה שתל: מוצג כחוליה משפחתית לא מאומתת, ללא קביעה פומבית לגבי שמות הוריו.
+      </p>
+      <div class="split">
+        <div id="treeArea" aria-label="עץ משפחה"></div>
+        <aside class="person-panel" id="personPanel" aria-live="polite">
+          <h3>בחר דמות בעץ</h3>
+          <p>כאן יוצגו פרטי הדמות, דרגת הוודאות וקישורים למקורות.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="timeline" class="card" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">ציר זמן: מאמסטרדם לבאר שבע</h2>
+      <div class="filters" aria-label="סינון ציר זמן">
+        <label>
+          <span>מיקום</span>
+          <select id="timelineLocation">
+            <option value="all">כל המיקומים</option>
+            <option value="amsterdam">אמסטרדם</option>
+            <option value="netherlands">הולנד (מחוץ לאמסטרדם)</option>
+            <option value="europe">אירופה (נוספת)</option>
+            <option value="israel">ישראל / באר שבע</option>
+          </select>
+        </label>
+        <label>
+          <span>נושא</span>
+          <select id="timelineType">
+            <option value="all">כל הנושאים</option>
+            <option value="family">משפחה</option>
+            <option value="shoah">שואה</option>
+            <option value="aliyah">עלייה ורפואה</option>
+            <option value="research">פערי מחקר</option>
+          </select>
+        </label>
+        <label>
+          <span>דרגת ודאות</span>
+          <select id="timelineStatus">
+            <option value="all">הכול</option>
+            <option value="documented">מתועד</option>
+            <option value="unverified">משפחתי/לא אומת</option>
+            <option value="conflict">סתירה</option>
+          </select>
+        </label>
+      </div>
+      <div id="timelineList" class="timeline-list" role="list" aria-label="אירועים"></div>
+      <div id="timelineDetail" class="timeline-detail" aria-live="polite">
+        <h3 style="margin-top:0">בחר אירוע בציר הזמן</h3>
+        <p>הרחב אירועים כדי לראות הקשר ומקורות.</p>
+      </div>
+    </section>
+
+    <section id="shoah" class="card" aria-labelledby="shoah-title">
+      <h2 id="shoah-title">פרק השואה — עיון מרוכז ומונגש</h2>
+      <p>
+        הפרק מרכז את העדויות המתועדות, ומדגיש במפורש היכן קיימת אי-בהירות או סתירה בין מקורות.
+      </p>
+
+      <details open>
+        <summary>1942 באמסטרדם: שתי חתונות נפרדות</summary>
+        <div>
+          <p>
+            יצחק ומרים זוהו בסרט חתונתם של אליעזר אשר ופלורי טל (14.6.1942).
+            זה <strong>לא</strong> סרט החתונה של אסתר פינקהוף והנרי אשר (6.8.1942).
+            בתצלומי החתונה השנייה נראה הטלאי הצהוב.
+          </p>
+          <p>אסתר הייתה בתו של מאיר פינקהוף (אחיה של מרים), שרדה את המלחמה, בעוד מאיר, אשתו ושלוש בנותיהם נרצחו בסוביבור.</p>
+          <div class="citations" data-refs="49,27,69"></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>1943: אדה שפנגנטל באושוויץ</summary>
+        <div>
+          <p>
+            אדה, בתם של יצחק ומרים, נרצחה בגיל עשר.
+            ב-Joods Monument נרשם התאריך 25.1.1943.
+            בתיעוד המקושר מופיע שחזור שילוח מאפלדורן,
+            אך הדוח מדגיש שלא ניתן להסיק ממנו לבדו מדוע שהתה שם או לקבע יום מדויק מעבר למה שמופיע ברשומה.
+          </p>
+          <div class="citations" data-refs="67,118"></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>1943–1944 באטנבורג: מסתור בכנסיית סנט ויקטור הישנה</summary>
+        <div>
+          <p>
+            מקורות מורשת מקומיים וכתבה משלימה מתארים את המסתור ואת תנאי הלינה.
+            הדוח מציין שהניסוח בכתבה לגבי הילדים אינו מתיישב באופן חד עם תאריך המוות המתועד של אדה,
+            ולכן אין להסיק רצף אירועים מלא ללא מקורות נוספים.
+          </p>
+          <div class="citations" data-refs="38,67,94"></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>ענפי המשפחה במלחמה</summary>
+        <div>
+          <p>
+            <strong>ענף פינקהוף:</strong> ד"ר הרמנוס פינקהוף נפטר בווסטרבורק (16.7.1943),
+            וכל חמשת בניו נספו; אדלין, קלרה ומרים שרדו, סופי עלתה לפני המלחמה.
+          </p>
+          <div class="citations" data-refs="62,69"></div>
+          <p style="margin-top:.65rem;">
+            <strong>ענף שפנגנטל:</strong> וולף (אביו של יצחק) נפטר במונוביץ ב-1942;
+            אסטלה, הוגו ויעקובוס נספו במלחמה.
+          </p>
+          <div class="citations" data-refs="37,41"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="figures" class="card" aria-labelledby="figures-title">
+      <h2 id="figures-title">דמויות בולטות, העלייה והרפואה</h2>
+      <div class="figures">
+        <article class="figure">
+          <h3>ד"ר יצחק שתל (איזידור שפנגנטל)</h3>
+          <p>
+            לפי חוברת יקירי באר שבע: עלה באפריל 1948, שירת במלחמת העצמאות, ולאחר השחרור הוצע לו לעבוד כרופא בבאר שבע וביישובי הסביבה.
+            הניסוח המתועד: "רופא קופ"ח הראשון בבאר־שבע ולרופא המחוזי הראשון".
+          </p>
+          <p class="inline-note">לא מוצגת כאן טענה שהיה "הרופא הראשון מכל מסגרת" בעיר.</p>
+          <div class="citations" data-refs="114,3"></div>
+        </article>
+
+        <article class="figure">
+          <h3>ד"ר מרים שתל (לבית פינקהוף)</h3>
+          <p>
+            דוקטורט בביולוגיה באמסטרדם (1929). בבאר שבע עסקה בפעילות קהילתית, הלחינה למקהלה וציירה, וב-1988 קיבלה אות יקירת העיר.
+          </p>
+          <div class="citations" data-refs="114,56"></div>
+        </article>
+
+        <article class="figure">
+          <h3>קלרה אשר־פינקהוף</h3>
+          <p>
+            מורה וסופרת, שרדה את ברגן־בלזן ועלתה ביולי 1944 במסגרת חילופי שבויים ואזרחים.
+            ספרה <em>Sterrekinderen</em> (1946) מתאר חוויות ילדים יהודים תחת הכיבוש.
+          </p>
+          <div class="citations" data-refs="56"></div>
+        </article>
+      </div>
+
+      <div class="figure" style="margin-top:.7rem;">
+        <h3>הספר המשפחתי והפערים</h3>
+        <p>
+          לא זוהה בוודאות הספר המשפחתי, ולא נמצא עותק דיגיטלי מזוהה שלו.
+          אותר ספר קשור (<em>De danseres zonder benen</em>) אך ללא הוכחה שזה הספר המשפחתי עצמו.
+        </p>
+        <div class="citations" data-refs="56,107,119,13"></div>
+      </div>
+
+      <div class="figure" style="margin-top:.7rem;">
+        <h3>סתירה פתוחה: יום פטירת יצחק</h3>
+        <p>
+          Joods Monument מציין 20.9.1967 בבאר שבע, בעוד אוסף וסטרבורק מציין 21.8.1967 בישראל.
+          שנת הפטירה תואמת, אך היום והחודש נותרים במחלוקת עד אימות נוסף.
+        </p>
+        <div class="citations" data-refs="37,36"></div>
+      </div>
+    </section>
+
+    <section id="sources" class="card" aria-labelledby="sources-title">
+      <h2 id="sources-title">אינדקס מקורות</h2>
+      <p class="inline-note">
+        חפש לפי מספר מקור, שם, גוף ארכיוני, או מילת מפתח. כל הפניות מהתוכן נפתחות לכאן ומדגישות את המקור הרלוונטי.
+      </p>
+
+      <div class="source-controls">
+        <label>
+          <span class="sr-only">חיפוש מקורות</span>
+          <input id="sourceSearch" type="search" placeholder="חיפוש מקור... (למשל: Westerbork, באר שבע, Pinkhof)" />
+        </label>
+        <label>
+          <span class="sr-only">סינון לפי סוג</span>
+          <select id="sourceType">
+            <option value="all">כל הסוגים</option>
+            <option value="archive">ארכיון / קטלוג</option>
+            <option value="memorial">הנצחה / מאגר זיכרון</option>
+            <option value="article">מאמר / כתבה</option>
+            <option value="municipal">מקור עירוני</option>
+            <option value="secondary">סקירה / אנציקלופדיה</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="sourceList" class="source-list" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      נבנה כקובץ HTML עצמאי לצפייה מקומית. ללא מעקב, ללא שרת, ללא תלות חיצונית.
+    </footer>
+  </div>
+
+  <script>
+    const sources = [
+      { id: 3, type: "secondary", title: "רפואת הקהילה בישראל - רופאים לכפר לספר ואזורי הפיתוח", url: "https://www.wikirefua.org.il/w/index.php/%D7%A8%D7%A4%D7%95%D7%90%D7%AA_%D7%94%D7%A7%D7%94%D7%99%D7%9C%D7%94_%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C_-_%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D_%D7%9C%D7%9B%D7%A4%D7%A8_%D7%9C%D7%A1%D7%A4%D7%A8_%D7%95%D7%90%D7%96%D7%95%D7%A8%D7%99_%D7%94%D7%A4%D7%99%D7%AA%D7%95%D7%97_-_Community_medicine_in_israel_-_physicians_in_the_rural_and_development_areas", note: "סקירה היסטורית רפואית" },
+      { id: 13, type: "archive", title: "יד ושם: Documentation regarding Josef Pinkhof (6421477)", url: "https://collections.yadvashem.org/en/documents/6421477", note: "תיק יוזף פינקהוף" },
+      { id: 16, type: "archive", title: "יד ושם: Pinkhof family documentation (5090883)", url: "https://collections.yadvashem.org/en/documents/5090883", note: "ארכיון פינקהוף–ווטרמן" },
+      { id: 27, type: "archive", title: "יד ושם: חתונה בטלאי צהוב באמסטרדם", url: "https://www.yadvashem.org/he/exhibitions/personal-milestones/amsterdam-pinkhof-asscher.html", note: "תערוכה עם מסמכי חתונה" },
+      { id: 34, type: "memorial", title: "Joods Monument: Marianne Spangenthal-Pinkhof", url: "https://www.joodsmonument.nl/en/page/468767/marianne-spangenthal-pinkhof", note: "רשומת הנצחה" },
+      { id: 36, type: "archive", title: "Kamp Westerbork collection: Isidore Spangenthal", url: "https://collecties.kampwesterbork.nl/persoon/https%3A%2F%2Fkampwesterbork.nl%2Fdata%2Fperson%2F18232079", note: "אוסף מחנה וסטרבורק" },
+      { id: 37, type: "memorial", title: "Joods Monument: Isidore Spangenthal", url: "https://www.joodsmonument.nl/nl/page/468766/isidore-spangenthal", note: "רשומת הנצחה מרכזית" },
+      { id: 38, type: "article", title: "From fugitive to healer | Christian Courier", url: "https://www.christiancourier.ca/from-fugitive-to-healer", note: "כתבת רקע" },
+      { id: 41, type: "memorial", title: "Joods Monument: Wolf Spangenthal", url: "https://www.joodsmonument.nl/en/page/32311/wolf-spangenthal", note: "רשומת הנצחה" },
+      { id: 49, type: "article", title: "Filmed Documents (Apparatus Journal)", url: "https://apparatusjournal.net/index.php/apparatus/article/download/85/407?inline=1", note: "מאמר על סרטי תיעוד" },
+      { id: 56, type: "secondary", title: "JWA Encyclopedia: Clara Asscher Pinkhof", url: "https://jwa.org/encyclopedia/article/pinkhof-clara-asscher", note: "ערך אנציקלופדי" },
+      { id: 62, type: "archive", title: "Open Archieven: Marriage record (1919)", url: "https://www.openarchieven.nl/nha:fb99eb2b-9747-468f-b59c-dcbfb0c79e32", note: "רישום נישואי קלרה" },
+      { id: 67, type: "memorial", title: "Joods Monument: Ada Spangenthal", url: "https://www.joodsmonument.nl/en/page/154867/ada-spangenthal", note: "רשומת אדה" },
+      { id: 69, type: "memorial", title: "Joods Monument: Hermanus Pinkhof", url: "https://www.joodsmonument.nl/en/page/214429/hermanus-pinkhof", note: "רשומת הרמנוס" },
+      { id: 70, type: "secondary", title: "ויקיפדיה: מרים שתל", url: "https://he.wikipedia.org/wiki/%D7%9E%D7%A8%D7%99%D7%9D_%D7%A9%D7%AA%D7%9C", note: "מקור משני" },
+      { id: 94, type: "article", title: "Oude Sint-Victorkerk in Batenburg", url: "https://verhaalvangelderland.nl/verhalen/oude-sint-victorkerk-in-batenburg", note: "מורשת חלדרלנד" },
+      { id: 107, type: "secondary", title: "Danseres zonder benen", url: "https://www.kokboekencentrum.nl/boek/danseres-zonder-benen", note: "ספר קשור, ללא אימות כספר המשפחתי" },
+      { id: 114, type: "municipal", title: "עיריית באר שבע, חוברת יקירי העיר 1988 (סריקה)", url: "https://beer7.localtimeline.com/images/localstory/128/sess19881534180982.jpg", note: "מקור עירוני" },
+      { id: 115, type: "archive", title: "Noord-Hollands Archief: Huwelijksakte 13-02-1930", url: "https://hdl.handle.net/21.12102/621B888A5EF24462A8FD7947F43C4A66", note: "קטלוג תעודת נישואין" },
+      { id: 116, type: "memorial", title: "Joods Monument: Gezin Spangenthal", url: "https://www.joodsmonument.nl/nl/page/477039/spangenthal-and-his-family", note: "מידע על תיק JOKOS 6956" },
+      { id: 117, type: "memorial", title: "Joods Monument: מודעת אירוסין 1925", url: "https://www.joodsmonument.nl/nl/page/694721", note: "מודעת אירוסין" },
+      { id: 118, type: "memorial", title: "Joods Monument: Ada Spangenthal (רשומה בעברית)", url: "https://www.joodsmonument.nl/nl/page/154867/ada-spangenthal", note: "אותה רשומה בשפה שונה" },
+      { id: 119, type: "secondary", title: "De danseres zonder benen – קטע דיגיטלי", url: "https://www.kokboekencentrum.nl/wp-content/uploads/2026/06/9789043509442_fragm.pdf", note: "מקטע דיגיטלי" }
+    ];
+
+    const people = [
+      {
+        id: "wolf",
+        name: "וולף שפנגנטל",
+        meta: "ענף שפנגנטל",
+        status: "documented",
+        text: "אביו של יצחק. בדוח מצוין שמת במונוביץ ב-1942.",
+        refs: [41, 37]
+      },
+      {
+        id: "anna",
+        name: "אנה לוב",
+        meta: "ענף שפנגנטל",
+        status: "documented",
+        text: "מופיעה כאמו של יצחק ברשומות המשפחתיות המתועדות בדוח.",
+        refs: [37, 41]
+      },
+      {
+        id: "isidore",
+        name: "יצחק שתל (איזידור שפנגנטל)",
+        meta: "יליד אמסטרדם, 1900",
+        status: "conflict",
+        text: "תיעוד נישואין מ-1930 וקישור למודעת אירוסין מ-1925. לגבי יום פטירתו קיימת סתירה בין מקורות (אוגוסט/ספטמבר 1967).",
+        refs: [37, 115, 117, 36]
+      },
+      {
+        id: "siblings-spangenthal",
+        name: "אסטלה, יעקובוס, הוגו, מקס, רוזה, מרגרטה",
+        meta: "אחי יצחק (לפי רשומות)",
+        status: "documented",
+        text: "בדוח מצוין כי אסטלה, הוגו ויעקובוס נספו במלחמה.",
+        refs: [37, 41]
+      },
+      {
+        id: "hermanus",
+        name: "ד\"ר הרמנוס פינקהוף",
+        meta: "ענף פינקהוף",
+        status: "documented",
+        text: "רופא באמסטרדם, נפטר במחנה המעבר וסטרבורק ב-16.7.1943; רשומת הנצחה מפנה לפנקס הקרמציה.",
+        refs: [69]
+      },
+      {
+        id: "adeline",
+        name: "אדלין דה ביר",
+        meta: "ענף פינקהוף",
+        status: "documented",
+        text: "אם המשפחה בענף פינקהוף. בדוח מצוין ששרדה.",
+        refs: [69]
+      },
+      {
+        id: "siblings-pinkhof",
+        name: "מאיר, סאלי, יעקב, קלרה, לאונרד, סופי, מרים, יוזף",
+        meta: "ילדי הרמנוס ואדלין",
+        status: "documented",
+        text: "מופיעים ברשומות המשפחה; בהקשר המלחמה בדוח מפורט מי נספו ומי שרדו.",
+        refs: [69, 62]
+      },
+      {
+        id: "miriam",
+        name: "ד\"ר מרים שתל (פינקהוף)",
+        meta: "דוקטורט בביולוגיה, אמסטרדם 1929",
+        status: "documented",
+        text: "עלתה לישראל עם הילדים באוקטובר 1948; בבאר שבע פעלה בתחומי קהילה, מוזיקה ואמנות; יקירת העיר 1988.",
+        refs: [114, 56, 70]
+      },
+      {
+        id: "ada",
+        name: "אדה וולף / אדה שפנגנטל",
+        meta: "בתם של יצחק ומרים",
+        status: "documented",
+        text: "נרצחה באושוויץ ב-1943 בגיל עשר. הרשומה מציינת 25.1.1943.",
+        refs: [67, 118]
+      },
+      {
+        id: "other-children",
+        name: "ילדים נוספים (ללא שמות בדוח)",
+        meta: "הנצחה מקשרת ילדים נוספים",
+        status: "unverified",
+        text: "ברשומות ההנצחה קיימים קישורים לילדים נוספים של יצחק ומרים, אך שמותיהם אינם מפורטים בדוח.",
+        refs: [34, 37, 70]
+      },
+      {
+        id: "nehemia",
+        name: "נחמיה שתל",
+        meta: "חוליה משפחתית לפי טל",
+        status: "unverified",
+        text: "מוזכר כחוליה משפחתית לפי טל, אך בדוח צוין שלא נמצא מסמך פומבי הנוקב בשמו ומאמת את ההורות. הורי נחמיה אינם מוצגים כידועים.",
+        refs: [34, 37, 70]
+      }
+    ];
+
+    const treeGroups = [
+      {
+        title: "שורשי ענף שפנגנטל",
+        note: "זוג הורים מתועד + ילדיהם המופיעים בדוח",
+        nodeIds: ["wolf", "anna", "isidore", "siblings-spangenthal"]
+      },
+      {
+        title: "שורשי ענף פינקהוף",
+        note: "זוג הורים מתועד + ילדיהם המופיעים בדוח",
+        nodeIds: ["hermanus", "adeline", "siblings-pinkhof", "miriam"]
+      },
+      {
+        title: "משפחת יצחק–מרים",
+        note: "המידע משלב רשומות הנצחה ותיעוד עירוני/ביוגרפי",
+        nodeIds: ["ada", "other-children", "nehemia"]
+      }
+    ];
+
+    const timeline = [
+      {
+        id: "t-1900",
+        year: "1900",
+        label: "לידת יצחק באמסטרדם",
+        location: "amsterdam",
+        type: "family",
+        status: "documented",
+        detail: "יצחק נולד באמסטרדם ב-2 בדצמבר 1900.",
+        refs: [37]
+      },
+      {
+        id: "t-1925",
+        year: "1925",
+        label: "מודעת אירוסין של מריאן פינקהוף ואיזידור שפנגנטל",
+        location: "amsterdam",
+        type: "family",
+        status: "documented",
+        detail: "מודעת האירוסין מופיעה בנפרד ב-Joods Monument.",
+        refs: [117]
+      },
+      {
+        id: "t-1930",
+        year: "1930",
+        label: "רישום נישואין: איזידור שפנגנטל ומריאן פינקהוף",
+        location: "amsterdam",
+        type: "family",
+        status: "documented",
+        detail: "קישור לקטלוג הארכיון הצפון-הולנדי מתוארך ל-13.2.1930.",
+        refs: [115, 37]
+      },
+      {
+        id: "t-1942-film-wedding",
+        year: "1942",
+        label: "זיהוי יצחק ומרים בסרט חתונת אליעזר אשר ופלורי טל (14 ביוני)",
+        location: "amsterdam",
+        type: "shoah",
+        status: "documented",
+        detail: "הסרט מתעד את חתונת 14.6.1942 ואינו סרט חתונתם של אסתר פינקהוף והנרי אשר.",
+        refs: [49, 27]
+      },
+      {
+        id: "t-1942-esther-wedding",
+        year: "1942",
+        label: "חתונת אסתר פינקהוף והנרי אשר (6 באוגוסט) — אירוע נפרד",
+        location: "amsterdam",
+        type: "shoah",
+        status: "documented",
+        detail: "בתצלומים נראים סימני הטלאי הצהוב; יש להבחין בינה לבין חתונת יוני 1942.",
+        refs: [27, 49, 69]
+      },
+      {
+        id: "t-1943-ada",
+        year: "1943",
+        label: "רצח אדה באושוויץ",
+        location: "europe",
+        type: "shoah",
+        status: "documented",
+        detail: "רשומת Joods Monument מציינת את התאריך 25.1.1943.",
+        refs: [67, 118]
+      },
+      {
+        id: "t-1943-1944-hiding",
+        year: "1943–1944",
+        label: "מסתור בבאטנבורג בכנסיית סנט ויקטור הישנה",
+        location: "netherlands",
+        type: "shoah",
+        status: "conflict",
+        detail: "המקורות מתארים את המסתור, אך ניסוח אחד המקורות אינו מתיישב באופן חד עם תאריך המוות המתועד של אדה.",
+        refs: [38, 67, 94]
+      },
+      {
+        id: "t-1943-hermanus",
+        year: "1943",
+        label: "פטירת ד\"ר הרמנוס פינקהוף בווסטרבורק",
+        location: "netherlands",
+        type: "shoah",
+        status: "documented",
+        detail: "רשומת ההנצחה מפנה לפנקס הקרמציה של המחנה.",
+        refs: [69]
+      },
+      {
+        id: "t-1948-isidore",
+        year: "1948",
+        label: "עליית יצחק לישראל (אפריל)",
+        location: "israel",
+        type: "aliyah",
+        status: "documented",
+        detail: "לפי חוברת יקירי באר שבע, יצחק הגיע באפריל 1948 ושירת במלחמת העצמאות.",
+        refs: [114]
+      },
+      {
+        id: "t-1948-family",
+        year: "1948",
+        label: "עליית מרים והילדים (אוקטובר), מגורים זמניים בקיבוץ יבנה",
+        location: "israel",
+        type: "aliyah",
+        status: "documented",
+        detail: "המשפחה הגיעה באוקטובר 1948 והתגוררה כחצי שנה בקיבוץ יבנה.",
+        refs: [114]
+      },
+      {
+        id: "t-1949-medicine",
+        year: "1949",
+        label: "הצעת עבודה רפואית בבאר שבע וביישובי הסביבה",
+        location: "israel",
+        type: "aliyah",
+        status: "documented",
+        detail: "המקור מגדיר אותו כרופא קופ\"ח הראשון בבאר שבע והרופא המחוזי הראשון.",
+        refs: [114, 3]
+      },
+      {
+        id: "t-1967-conflict",
+        year: "1967",
+        label: "סתירה ביום הפטירה של יצחק",
+        location: "israel",
+        type: "research",
+        status: "conflict",
+        detail: "Joods Monument: 20.9.1967; אוסף וסטרבורק: 21.8.1967. השנה זהה, היום והחודש דורשים אימות.",
+        refs: [37, 36]
+      },
+      {
+        id: "t-family-book",
+        year: "לא מתוארך",
+        label: "הספר המשפחתי: טרם זוהה בוודאות",
+        location: "all",
+        type: "research",
+        status: "unverified",
+        detail: "נמצא ספר קשור, אך אין הוכחה שהוא הספר המשפחתי המבוקש.",
+        refs: [56, 107, 119, 13]
+      },
+      {
+        id: "t-nehemia-gap",
+        year: "פער מחקר",
+        label: "חסר מסמך פומבי עצמאי לנחמיה שתל",
+        location: "all",
+        type: "research",
+        status: "unverified",
+        detail: "הקשר המשפחתי מוזכר לפי טל, ללא מסמך פומבי שמאמת את ההורות.",
+        refs: [34, 37, 70]
+      }
+    ];
+
+    function statusBadge(status) {
+      if (status === "documented") return '<span class="badge badge-documented">מתועד</span>';
+      if (status === "unverified") return '<span class="badge badge-unverified">משפחתי/לא אומת</span>';
+      return '<span class="badge badge-conflict">סתירה</span>';
+    }
+
+    function sourceById(id) {
+      return sources.find(s => s.id === id);
+    }
+
+    function refsHtml(refs = []) {
+      return refs.map(id => `<a href="#source-${id}" class="ref-link" data-ref="${id}">[${id}]</a>`).join("");
+    }
+
+    function normalize(str) {
+      return (str || "").toLowerCase().trim();
+    }
+
+    function renderTree() {
+      const area = document.getElementById("treeArea");
+      area.innerHTML = "";
+      for (const group of treeGroups) {
+        const block = document.createElement("section");
+        block.className = "family-block";
+
+        const title = document.createElement("div");
+        title.className = "group-title";
+        title.textContent = group.title;
+        block.appendChild(title);
+
+        const note = document.createElement("div");
+        note.className = "inline-note";
+        note.textContent = group.note;
+        block.appendChild(note);
+
+        const row = document.createElement("div");
+        row.className = "tree-row";
+
+        for (const id of group.nodeIds) {
+          const person = people.find(p => p.id === id);
+          if (!person) continue;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "node";
+          btn.dataset.personId = person.id;
+          btn.innerHTML = `${person.name}<small>${person.meta}</small>${statusBadge(person.status)}`;
+          btn.addEventListener("click", () => showPerson(person.id));
+          row.appendChild(btn);
+        }
+
+        block.appendChild(row);
+        area.appendChild(block);
+      }
+    }
+
+    function showPerson(personId) {
+      document.querySelectorAll(".node.active").forEach(el => el.classList.remove("active"));
+      const activeNode = document.querySelector(`.node[data-person-id="${personId}"]`);
+      if (activeNode) activeNode.classList.add("active");
+
+      const person = people.find(p => p.id === personId);
+      const panel = document.getElementById("personPanel");
+      if (!person) {
+        panel.innerHTML = "<p>לא נמצא מידע עבור דמות זו.</p>";
+        return;
+      }
+
+      panel.innerHTML = `
+        <h3>${person.name}</h3>
+        <div class="person-meta">${person.meta}</div>
+        ${statusBadge(person.status)}
+        <p style="margin-top:.55rem;">${person.text}</p>
+        <div class="citations">${refsHtml(person.refs)}</div>
+      `;
+
+      bindRefLinks(panel);
+    }
+
+    function renderTimeline() {
+      const location = document.getElementById("timelineLocation").value;
+      const type = document.getElementById("timelineType").value;
+      const status = document.getElementById("timelineStatus").value;
+
+      const list = document.getElementById("timelineList");
+      list.innerHTML = "";
+
+      const filtered = timeline.filter(item => {
+        const locationOk = location === "all" || item.location === location || item.location === "all";
+        const typeOk = type === "all" || item.type === type;
+        const statusOk = status === "all" || item.status === status;
+        return locationOk && typeOk && statusOk;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = "<p>לא נמצאו אירועים לפי הסינון שבחרת.</p>";
+        return;
+      }
+
+      for (const item of filtered) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "timeline-item";
+        btn.dataset.eventId = item.id;
+        btn.innerHTML = `
+          <strong>${item.year} — ${item.label}</strong>
+          <div class="meta">${statusBadge(item.status)} • ${typeLabel(item.type)} • ${locationLabel(item.location)}</div>
+        `;
+        btn.addEventListener("click", () => showTimelineItem(item.id));
+        list.appendChild(btn);
+      }
+    }
+
+    function showTimelineItem(eventId) {
+      document.querySelectorAll(".timeline-item.active").forEach(el => el.classList.remove("active"));
+      const active = document.querySelector(`.timeline-item[data-event-id="${eventId}"]`);
+      if (active) active.classList.add("active");
+
+      const item = timeline.find(e => e.id === eventId);
+      const panel = document.getElementById("timelineDetail");
+      if (!item) {
+        panel.innerHTML = "<p>אירוע לא נמצא.</p>";
+        return;
+      }
+      panel.innerHTML = `
+        <h3 style="margin-top:0">${item.year} — ${item.label}</h3>
+        <p>${statusBadge(item.status)} ${typeLabel(item.type)} | ${locationLabel(item.location)}</p>
+        <p>${item.detail}</p>
+        <div class="citations">${refsHtml(item.refs)}</div>
+      `;
+      bindRefLinks(panel);
+    }
+
+    function typeLabel(type) {
+      return ({
+        family: "משפחה",
+        shoah: "שואה",
+        aliyah: "עלייה ורפואה",
+        research: "פערי מחקר"
+      })[type] || type;
+    }
+
+    function locationLabel(loc) {
+      return ({
+        amsterdam: "אמסטרדם",
+        netherlands: "הולנד",
+        europe: "אירופה",
+        israel: "ישראל / באר שבע",
+        all: "חוצה-מיקום"
+      })[loc] || loc;
+    }
+
+    function renderSourceList() {
+      const q = normalize(document.getElementById("sourceSearch").value);
+      const type = document.getElementById("sourceType").value;
+      const out = document.getElementById("sourceList");
+      out.innerHTML = "";
+
+      const filtered = sources.filter(src => {
+        const text = `${src.id} ${src.title} ${src.note} ${src.url}`.toLowerCase();
+        const qOk = !q || text.includes(q);
+        const tOk = type === "all" || src.type === type;
+        return qOk && tOk;
+      });
+
+      if (!filtered.length) {
+        out.innerHTML = "<p>לא נמצאו מקורות לפי החיפוש/סינון הנוכחיים.</p>";
+        return;
+      }
+
+      filtered.forEach(src => {
+        const div = document.createElement("article");
+        div.className = "source-item";
+        div.id = `source-${src.id}`;
+        const highlightedTitle = highlightText(src.title, q);
+        const highlightedNote = highlightText(src.note, q);
+        div.innerHTML = `
+          <h3 style="margin-top:0; margin-bottom:.3rem;">
+            <span class="source-id">[${src.id}]</span>
+            ${highlightedTitle}
+          </h3>
+          <p style="margin:.25rem 0 .4rem; color:#5f554d;">${typeText(src.type)} · ${highlightedNote}</p>
+          <a href="${src.url}" target="_blank" rel="noopener noreferrer">${src.url}</a>
+        `;
+        out.appendChild(div);
+      });
+    }
+
+    function highlightText(text, q) {
+      if (!q) return escapeHtml(text || "");
+      const esc = escapeRegExp(q);
+      return escapeHtml(text || "").replace(new RegExp(`(${esc})`, "ig"), "<mark>$1</mark>");
+    }
+
+    function typeText(type) {
+      return ({
+        archive: "ארכיון / קטלוג",
+        memorial: "הנצחה / מאגר זיכרון",
+        article: "מאמר / כתבה",
+        municipal: "מקור עירוני",
+        secondary: "סקירה / אנציקלופדיה"
+      })[type] || type;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function bindRefLinks(root = document) {
+      root.querySelectorAll(".ref-link").forEach(link => {
+        if (link.dataset.bound === "1") return;
+        link.dataset.bound = "1";
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const ref = e.currentTarget.getAttribute("data-ref");
+          if (!ref) return;
+          document.getElementById("sources")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => {
+            const target = document.getElementById(`source-${ref}`);
+            if (!target) return;
+            target.style.outline = "3px solid #1f6feb";
+            target.style.outlineOffset = "2px";
+            target.focus?.();
+            setTimeout(() => { target.style.outline = ""; target.style.outlineOffset = ""; }, 1400);
+          }, 120);
+        });
+      });
+    }
+
+    function renderCitationBlocks() {
+      document.querySelectorAll(".citations[data-refs]").forEach(el => {
+        const refs = el.getAttribute("data-refs").split(",").map(v => Number(v.trim())).filter(Boolean);
+        el.innerHTML = refsHtml(refs);
+      });
+      bindRefLinks(document);
+    }
+
+    function init() {
+      renderTree();
+      renderTimeline();
+      renderSourceList();
+      renderCitationBlocks();
+
+      showPerson("isidore");
+      showTimelineItem("t-1942-film-wedding");
+
+      ["timelineLocation", "timelineType", "timelineStatus"].forEach(id => {
+        document.getElementById(id).addEventListener("change", () => {
+          renderTimeline();
+          document.getElementById("timelineDetail").innerHTML = "<h3 style=\"margin-top:0\">בחר אירוע בציר הזמן</h3><p>הסינון עודכן. לחץ על אירוע להצגת פירוט.</p>";
+        });
+      });
+
+      document.getElementById("sourceSearch").addEventListener("input", renderSourceList);
+      document.getElementById("sourceType").addEventListener("change", renderSourceList);
+
+      document.querySelectorAll(".source-item").forEach(i => i.setAttribute("tabindex", "-1"));
+    }
+
+    init();
+  </script>
+</body>
+</html>
