@@ -34,6 +34,13 @@
       max-width: 1150px;
       margin: 0 auto;
       padding: 1rem;
+      transition: margin .2s ease;
+    }
+
+    @media (min-width: 1120px) {
+      .container.with-inspector {
+        margin-inline-end: 360px;
+      }
     }
 
     header {
@@ -309,6 +316,95 @@
       border: 0;
     }
 
+    .inspector {
+      position: fixed;
+      inset-inline-end: 1rem;
+      top: 1rem;
+      width: min(340px, calc(100vw - 2rem));
+      max-height: calc(100vh - 2rem);
+      background: #fff;
+      border: 1px solid #d5c6b6;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .inspector.open { display: flex; }
+
+    .inspector-head {
+      padding: .65rem .75rem;
+      border-bottom: 1px solid #e8dccf;
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: .6rem;
+      background: #fff8f1;
+    }
+
+    .inspector-title { margin: 0; font-size: 1rem; }
+    .inspector-meta { margin: .25rem 0 0; color: #665a50; font-size: .86rem; }
+
+    .inspector-close {
+      border: 1px solid #cab9a8;
+      background: #fff;
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .inspector-body {
+      padding: .75rem;
+      overflow: auto;
+      display: grid;
+      gap: .65rem;
+    }
+
+    .inspector-source-card {
+      border: 1px solid #d8c8b8;
+      border-radius: 10px;
+      background: #fffdfa;
+      padding: .5rem .55rem;
+      font-size: .88rem;
+    }
+
+    .inspector-source-card p { margin: .2rem 0 .35rem; }
+
+    .inspector-actions {
+      display: flex;
+      gap: .35rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      border: 1px solid #ccb9a5;
+      background: #fff;
+      border-radius: 999px;
+      padding: .2rem .55rem;
+      font-size: .8rem;
+      cursor: pointer;
+      color: #43362d;
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      .inspector {
+        width: calc(100vw - 1rem);
+        inset-inline: .5rem;
+        inset-inline-end: .5rem;
+        top: auto;
+        bottom: .5rem;
+        max-height: 62vh;
+      }
+    }
+
+    .source-item { cursor: pointer; }
+
     footer {
       font-size: .84rem;
       color: #5b524a;
@@ -539,6 +635,19 @@
 
       <div id="sourceList" class="source-list" aria-live="polite"></div>
     </section>
+
+    <aside id="inspector" class="inspector" aria-live="polite" aria-label="חלון מחקר מהיר">
+      <div class="inspector-head">
+        <div>
+          <h3 id="inspectorTitle" class="inspector-title">חלון מחקר מהיר</h3>
+          <div id="inspectorMeta" class="inspector-meta">בחר פריט בעץ, בציר הזמן או במקורות.</div>
+        </div>
+        <button id="inspectorClose" class="inspector-close" type="button" aria-label="סגירה">×</button>
+      </div>
+      <div id="inspectorBody" class="inspector-body">
+        <p>לחץ על אירוע/דמות כדי לראות תקציר ומקורות בלי לגלול.</p>
+      </div>
+    </aside>
 
     <footer>
       נבנה כקובץ HTML עצמאי לצפייה מקומית. ללא מעקב, ללא שרת, ללא תלות חיצונית.
@@ -842,6 +951,70 @@
       return (str || "").toLowerCase().trim();
     }
 
+    function sourceCardsHtml(refs = []) {
+      if (!refs.length) return "<p>אין אסמכתאות מקושרות לפריט הזה.</p>";
+      return refs.map(id => {
+        const src = sourceById(id);
+        if (!src) return `<div class="inspector-source-card">[${id}] מקור לא זמין ברשימה</div>`;
+        return `
+          <article class="inspector-source-card">
+            <strong>[${src.id}] ${escapeHtml(src.title)}</strong>
+            <p>${escapeHtml(typeText(src.type))} · ${escapeHtml(src.note || "")}</p>
+            <div class="inspector-actions">
+              <button type="button" class="btn-light" data-jump-source="${src.id}">מעבר למקור ברשימה</button>
+              <a class="btn-light" href="${src.url}" target="_blank" rel="noopener noreferrer">פתיחה חיצונית</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openInspector({ title, meta = "", status = null, text = "", refs = [] }) {
+      const inspector = document.getElementById("inspector");
+      const titleEl = document.getElementById("inspectorTitle");
+      const metaEl = document.getElementById("inspectorMeta");
+      const bodyEl = document.getElementById("inspectorBody");
+      titleEl.textContent = title || "חלון מחקר מהיר";
+      metaEl.textContent = meta || "";
+      bodyEl.innerHTML = `
+        ${status ? `<div>${statusBadge(status)}</div>` : ""}
+        ${text ? `<p>${escapeHtml(text)}</p>` : ""}
+        <h4 style="margin:.25rem 0 0;">מקורות מקושרים</h4>
+        ${sourceCardsHtml(refs)}
+      `;
+
+      bodyEl.querySelectorAll("[data-jump-source]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-jump-source");
+          if (!id) return;
+          const target = document.getElementById(`source-${id}`);
+          if (!target) return;
+          document.getElementById("sources")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => {
+            target.style.outline = "3px solid #1f6feb";
+            target.style.outlineOffset = "2px";
+            target.focus?.();
+            setTimeout(() => { target.style.outline = ""; target.style.outlineOffset = ""; }, 1200);
+          }, 120);
+        });
+      });
+
+      inspector.classList.add("open");
+      document.querySelector(".container")?.classList.add("with-inspector");
+    }
+
+    function openSourceInInspector(sourceId) {
+      const src = sourceById(Number(sourceId));
+      if (!src) return;
+      openInspector({
+        title: `[${src.id}] ${src.title}`,
+        meta: typeText(src.type),
+        status: null,
+        text: src.note || "",
+        refs: [src.id]
+      });
+    }
+
     function renderTree() {
       const area = document.getElementById("treeArea");
       area.innerHTML = "";
@@ -900,6 +1073,13 @@
       `;
 
       bindRefLinks(panel);
+      openInspector({
+        title: person.name,
+        meta: person.meta,
+        status: person.status,
+        text: person.text,
+        refs: person.refs
+      });
     }
 
     function renderTimeline() {
@@ -954,6 +1134,13 @@
         <div class="citations">${refsHtml(item.refs)}</div>
       `;
       bindRefLinks(panel);
+      openInspector({
+        title: `${item.year} — ${item.label}`,
+        meta: `${typeLabel(item.type)} | ${locationLabel(item.location)}`,
+        status: item.status,
+        text: item.detail,
+        refs: item.refs
+      });
     }
 
     function typeLabel(type) {
@@ -997,6 +1184,7 @@
         const div = document.createElement("article");
         div.className = "source-item";
         div.id = `source-${src.id}`;
+        div.setAttribute("tabindex", "-1");
         const highlightedTitle = highlightText(src.title, q);
         const highlightedNote = highlightText(src.note, q);
         div.innerHTML = `
@@ -1007,6 +1195,10 @@
           <p style="margin:.25rem 0 .4rem; color:#5f554d;">${typeText(src.type)} · ${highlightedNote}</p>
           <a href="${src.url}" target="_blank" rel="noopener noreferrer">${src.url}</a>
         `;
+        div.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          openSourceInInspector(src.id);
+        });
         out.appendChild(div);
       });
     }
@@ -1048,15 +1240,7 @@
           e.preventDefault();
           const ref = e.currentTarget.getAttribute("data-ref");
           if (!ref) return;
-          document.getElementById("sources")?.scrollIntoView({ behavior: "smooth", block: "start" });
-          setTimeout(() => {
-            const target = document.getElementById(`source-${ref}`);
-            if (!target) return;
-            target.style.outline = "3px solid #1f6feb";
-            target.style.outlineOffset = "2px";
-            target.focus?.();
-            setTimeout(() => { target.style.outline = ""; target.style.outlineOffset = ""; }, 1400);
-          }, 120);
+          openSourceInInspector(ref);
         });
       });
     }
@@ -1070,6 +1254,19 @@
     }
 
     function init() {
+      const inspector = document.getElementById("inspector");
+      const closeBtn = document.getElementById("inspectorClose");
+      closeBtn?.addEventListener("click", () => {
+        inspector?.classList.remove("open");
+        document.querySelector(".container")?.classList.remove("with-inspector");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          inspector?.classList.remove("open");
+          document.querySelector(".container")?.classList.remove("with-inspector");
+        }
+      });
+
       renderTree();
       renderTimeline();
       renderSourceList();
@@ -1087,8 +1284,6 @@
 
       document.getElementById("sourceSearch").addEventListener("input", renderSourceList);
       document.getElementById("sourceType").addEventListener("change", renderSourceList);
-
-      document.querySelectorAll(".source-item").forEach(i => i.setAttribute("tabindex", "-1"));
     }
 
     init();
