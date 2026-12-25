@@ -1,0 +1,3 @@
+# Keep raw high-resolution book scans out of git (only publish curated/cropped web assets)
+books/
+.DS_Store
