@@ -1,33 +1,1852 @@
 <!doctype html>
-<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>אטלס משפחת שתל–פינקהוף</title>
-<style>
-:root{--ink:#252d27;--dim:#555e53;--line:#c5c9ba;--paper:#f8f7ef;--green:#23533f;--wash:#e7ebdf}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 Arial,sans-serif}h1,h2,h3{font-family:Georgia,'David',serif;line-height:1.15}button,input{font:inherit;color:inherit}button{cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:5px 13px}button:hover,button[aria-selected=true]{background:var(--wash);border-color:var(--green)}:focus-visible{outline:2px solid var(--green);outline-offset:3px}a{color:var(--green)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px clamp(14px,4vw,47px);border-bottom:1px solid var(--line)}.brand{font:bold clamp(18px,3vw,26px) Georgia,David,serif}.kicker{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:.03em}input{width:min(36vw,300px);border:1px solid var(--line);background:#fffdf6;padding:8px 11px;border-radius:8px;min-height:44px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,335px);min-height:76vh}main:has(aside[hidden]){grid-template-columns:minmax(0,1fr)}.stage{min-width:0;padding:clamp(16px,4vw,48px);background-image:radial-gradient(#a7ae9c59 1px,transparent 1px);background-size:18px 18px}.intro{background:var(--paper);width:fit-content;padding:0 6px;margin-bottom:20px}.intro h1{font-size:clamp(32px,6vw,65px);margin:7px 0}.intro p{margin:5px 0;color:var(--dim)}aside{border-inline-start:1px solid var(--line);padding:24px;background:#fffdf7}aside h2{font-size:32px;margin:12px 0 5px}aside h3{margin-top:24px}aside ul{padding-inline-start:22px}.close{float:left}.meta,small{color:var(--dim)}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.canvas{overflow:auto;max-height:62vh;border:1px solid var(--line);background:#f8f7efeb;border-radius:12px;overscroll-behavior:contain}.tree{position:relative;width:760px;height:370px;direction:ltr;transform-origin:top left}.tree svg{position:absolute;width:100%;height:100%;pointer-events:none}.node{position:absolute;transform:translate(-50%,-50%);width:143px;min-height:61px;direction:rtl;font-weight:bold;line-height:1.24;box-shadow:0 1px 5px #313c2a15}.node small{font-weight:normal;display:block;margin-top:3px}.node[aria-pressed=true]{background:var(--green);color:white}.node[aria-pressed=true] small{color:#e4ede3}.wrap{position:relative;direction:ltr}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px}.doc{text-align:right;min-height:150px;display:grid;align-content:space-between;background:#fffdf6;border-radius:3px;border-top:4px solid #aeb8a1}.doc strong{font: bold 22px Georgia,David,serif}.list{padding:0;list-style:none;background:var(--paper);max-width:780px}.list button{width:100%;text-align:right;border-radius:0;border-width:0 0 1px;display:flex;gap:12px;align-items:baseline}.date{color:var(--green);flex:none;font-weight:bold}.story{background:#fffdf6;border:1px solid var(--line);padding:clamp(18px,5vw,55px);max-width:760px}.story h2{font-size:clamp(24px,4vw,38px)}nav{position:sticky;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;background:#f8f7ef;border-top:1px solid var(--line);padding:8px;z-index:2}nav button{padding-inline:10px}.mapline{border-top:2px dashed #7e9c8b;margin:18px 0}.places{display:flex;flex-wrap:wrap;gap:12px}.places button{min-width:120px}.leg{font-size:13px;color:var(--dim);margin-top:8px}@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}aside{border-inline-start:0;border-top:1px solid var(--line)}.canvas{max-height:50vh}header{align-items:flex-start}} 
-</style>
-<header><div class="brand">אטלס משפחת שתל–פינקהוף</div><input id="query" type="search" aria-label="חיפוש אנשים ומקומות" placeholder="חיפוש שם, מקום או מקור"></header>
-<main><section class="stage" id="stage" aria-label="תצוגת הארכיון"></section><aside id="inspector" aria-label="פרטים ומקורות" hidden></aside></main>
-<nav aria-label="תצוגות הארכיון" id="tabs"></nav>
-<script>
-'use strict';
-const docs={mar:['רישום הנישואים של יצחק ומרים','רישום אזרחי · 1930','קטלוג ארכיון צפון הולנד; נישואי איזידור שפנגנטל ומריאן פינקהוף ב־13 בפברואר 1930.','https://hdl.handle.net/21.12102/621B888A5EF24462A8FD7947F43C4A66'],yv:['תיק ההצלה של משפחת ואן בובן','יד ושם · תיק חסידי אומות העולם','סיפור ההצלה מזהה את נחמיה בשמו ומתאר בנפרד את המסתור שלו באמסטרדם ואת המסתור של הוריו בכנסייה.','https://collections.yadvashem.org/en/righteous/4043106'],ada:['דף ההנצחה של אדה שפנגנטל','Joods Monument · רשומת הנצחה','מאגר ההנצחה מקשר את אדה לשחזור המשלוח מאפלדורן. 25 בינואר הוא תאריך המוות הרשמי, לא תיעוד של רגע מותה.','https://www.joodsmonument.nl/en/page/154867/ada-spangenthal'],church:['כנסיית סנט ויקטור הישנה','מורשת חלדרלנד · תיאור מקומי','רשומה על המסתור בכנסייה ועל לוח הזיכרון שנחשף ב־1984.','https://verhaalvangelderland.nl/verhalen/oude-sint-victorkerk-in-batenburg'],photo:['תצלום ליד הכנסייה בבאטנבורג','Christian Courier · כתבת מחקר מקומית','בכתבה מופיע תצלום של יצחק ומרים עם הרמינה ויאן ואן דה בובנקאמפ. הילד המזוהה בכיתוב הוא יאן, לא נחמיה.','https://www.christiancourier.ca/from-fugitive-to-healer/'],beer:['יקירי באר שבע','עיריית באר שבע · חוברת 1988','סריקה מתוך חוברת עירונית. יצחק מתואר כרופא קופת החולים הראשון וכרופא המחוזי הראשון.','https://beer7.localtimeline.com/images/localstory/128/sess19881534180982.jpg'],is:['איזידור שפנגנטל','Joods Monument · רשומת משפחה','רשומת ההנצחה של יצחק, עם קישורים למשפחה הקרובה.','https://www.joodsmonument.nl/nl/page/468766/isidore-spangenthal'],mi:['מריאן שפנגנטל־פינקהוף','Joods Monument · רשומת משפחה','רשומת ההנצחה של מרים, עם קישורים למשפחתה.','https://www.joodsmonument.nl/en/page/468767/marianne-spangenthal-pinkhof'],her:['הרמנוס פינקהוף','Joods Monument · רשומת הנצחה','רשומת אביה של מרים.','https://www.joodsmonument.nl/en/page/214429/hermanus-pinkhof'],wo:['וולף שפנגנטל (הבן)','Joods Monument · רשומת הנצחה','רשומת וולף, יליד 1931. אין לבלבל בינו לבין סבו, ששמו גם וולף.','https://www.joodsmonument.nl/nl/page/235518/wolf-spangenthal'],cl:['קלרה אשר־פינקהוף','Jewish Women’s Archive · ערך ביוגרפי','ערך על חייה ויצירתה של קלרה, אחותה של מרים.','https://jwa.org/encyclopedia/article/pinkhof-clara-asscher'],pk:['מסמכי משפחת פינקהוף','יד ושם · אוסף ארכיוני','תיעוד משפחת פינקהוף–ווטרמן.','https://collections.yadvashem.org/en/documents/5090883'],jo:['תיק יוזף פינקהוף','יד ושם · אוסף ארכיוני','מסמכים, תכתובת ועדויות משפחתיות. אין לבלבל בין אדה פינקהוף לאדה שפנגנטל.','https://collections.yadvashem.org/en/documents/6421477'],tr:['שחזור המשלוח מאפלדורן','Historiek · מחקר היסטורי','תיאור המחקר על הרכבת שיצאה מאפלדורן ב־22 בינואר 1943 והקושי לשחזר את רשימת המגורשים.','https://historiek.net/het-apeldoornsche-boschtransport-van-22-januari-1943/146932/']};
-// x,y, name, subtitle, note, links
-const people={wolf:[68,55,'וולף שפנגנטל','ענף שפנגנטל','אביו של יצחק. לוולף האב ולוולף בנו של יצחק היה אותו שם.',['is']],anna:[232,55,'אנה לוב','ענף שפנגנטל','אמו של יצחק, לפי רשומת המשפחה.',['is']],her:[529,55,'הרמנוס פינקהוף','ענף פינקהוף','אביה של מרים ורופא באמסטרדם. נפטר במחנה המעבר וסטרבורק ב־1943.',['her']],ad:[686,55,'אדלין דה ביר','ענף פינקהוף','אמה של מרים. תיעוד של ענף פינקהוף שמור גם באוספי יד ושם.',['her','pk']],iz:[207,178,'יצחק שתל','איזידור שפנגנטל','נולד באמסטרדם ב־1900. רופא. הסתתר עם מרים בכנסיית סנט ויקטור ובהמשך עבד בבאר שבע.',['mar','is','yv','beer']],mi:[465,178,'מרים שתל','מריאן פינקהוף','בתם של הרמנוס ואדלין. הסתתרה עם יצחק בכנסיית סנט ויקטור בבאטנבורג.',['mar','mi','yv','church','photo']],cl:[644,178,'קלרה אשר־פינקהוף','אחותה של מרים','סופרת. הערך הביוגרפי מתאר את חייה ויצירתה.',['cl','pk']],wo:[111,307,'וולף שפנגנטל','1931–1941','בנם של יצחק ומרים; לא וולף סבו.',['wo','is']],ada:[274,307,'אדה שפנגנטל','1932–1943','בתם של יצחק ומרים. לפי תיעוד ההנצחה נרצחה באושוויץ בגיל עשר. היום המדויק אינו ידוע; 25 בינואר הוא התאריך הרשמי.',['ada','tr']],ne:[437,307,'נחמיה שתל','Nehemja Spangenthal','בנם של יצחק ומרים, מזוהה בשמו בתיק יד ושם. אנטוניה ואן בובן ליוותה אותו למסתור באמסטרדם, שם נשאר עד סוף המלחמה. הוריו הסתתרו בכנסייה בבאטנבורג.',['yv']],other:[605,307,'ילדים נוספים','הרשומות אינן מלאות','בתיק ההצלה מוזכרות שתי בנות נוספות בלי ציון שמותיהן. לא זיהינו אותן מן התיק לבדו.',['yv','is','mi']]};
-const events=[['1930','נישואי יצחק ומרים','רישום הנישואים מתוארך ל־13 בפברואר.', ['mar']],['1942','המשפחה מתפצלת למקומות מסתור','מרים ונחמיה מסתתרים תחילה בכפר ליד אמסטרדם; יצחק במחסן בעיר.', ['yv']],['ינואר 1943','אדה והמשלוח מאפלדורן','דף ההנצחה של אדה מקשר אותה לשחזור המשלוח לאושוויץ. תאריך המוות הרשמי אינו יום מותה המאומת.', ['ada','tr']],['1943–1944','מסתור בכנסיית סנט ויקטור','יצחק ומרים מסתתרים בכנסייה בבאטנבורג. נחמיה מסתתר באמסטרדם. המקורות חלוקים בשאלה אם תקופת המסתור הסתיימה בספטמבר או באוקטובר 1944.', ['yv','church','photo']],['1984','לוח הזיכרון בכנסייה','מרים והרמינה חושפות לוח ובו פסוק מתהילים שבחרו ילדי המשפחה.', ['church']],['1986','הכרה בחסידי אומות העולם','יד ושם מכיר בזוגות ואן בובן וואן דה בובנקאמפ.', ['yv']],['1988','יקירי באר שבע','חוברת עירונית מתעדת את פועלם של יצחק ומרים.', ['beer']]];
-const places=[['אמסטרדם','הולנד','עיר המוצא ומקום המסתור המאוחר של נחמיה.', ['is','mi','yv']],['באטנבורג','הולנד','כנסיית סנט ויקטור: מקום המסתור של יצחק ומרים.', ['church','photo','yv']],['אפלדורן','הולנד','מכאן יצא המשלוח לאושוויץ שאליו מקושרת אדה ברשומת ההנצחה.', ['tr','ada']],['וסטרבורק','הולנד','מחנה המעבר שבו נפטר הרמנוס פינקהוף.', ['her']],['אושוויץ־בירקנאו','פולין הכבושה','מקום מותה של אדה לפי רשומת ההנצחה.', ['ada','tr']],['באר שבע','ישראל','עיר שבה פעלו יצחק ומרים לאחר העלייה.', ['beer']]];
-const stage=document.querySelector('#stage'),ins=document.querySelector('#inspector'),query=document.querySelector('#query'); let active='tree',zoom=1,selected='';
-const tabs={tree:'עץ משפחה',docs:'מסמכים',time:'ציר זמן',places:'מקומות',story:'סיפור המשפחה'};
-const el=(tag,text,cls)=>{const a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;return a};
-const btn=(text,action,cls)=>{const a=el('button',text,cls);a.type='button';a.onclick=action;return a};
-function sources(ids){const u=el('ul');for(const id of ids){const d=docs[id],li=el('li'),a=el('a',d[0]);a.href=d[3];a.target='_blank';a.rel='noopener noreferrer';li.append(a);u.append(li)}return u}
-function show(name,meta,text,ids){ins.hidden=false;ins.replaceChildren(btn('סגור',()=>{ins.hidden=true;selected='';document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed','false'));document.querySelector('#tabs [aria-selected=true]')?.focus()},'close'),el('div','מתוך הארכיון','kicker'),el('h2',name),el('p',meta,'meta'),el('p',text),el('h3','מקורות לעיון'),sources(ids));if(matchMedia('(max-width:700px)').matches)ins.scrollIntoView({block:'nearest'});}
-function person(id){selected=id;document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.id===id)));show(...people[id].slice(2))}
-function intro(title,sub,label='ארכיון משפחתי · שתל ופינקהוף'){const h=el('div',null,'intro');h.append(el('div',label,'kicker'),el('h1',title),el('p',sub));stage.append(h)}
-function nav(){const bar=document.querySelector('#tabs');bar.replaceChildren(...Object.entries(tabs).map(([id,t])=>{const b=btn(t,()=>{active=id;query.value='';selected='';ins.hidden=true;render();bar.querySelector('[aria-selected=true]')?.focus()});b.setAttribute('aria-selected',String(active===id));b.setAttribute('role','tab');b.tabIndex=active===id?0:-1;return b}));bar.setAttribute('role','tablist');bar.onkeydown=e=>{const keys=Object.keys(tabs),i=keys.indexOf(active),next={ArrowLeft:(i+1)%keys.length,ArrowRight:(i+keys.length-1)%keys.length,Home:0,End:keys.length-1}[e.key];if(next!==undefined){e.preventDefault();bar.children[next].click()}}}
-function tree(){intro('שני ענפים, משפחה אחת','בחר אדם בעץ כדי לקרוא את הסיפור ולפתוח את המקורות.');const tools=el('div',null,'toolbar'),c=el('div',null,'canvas'),w=el('div',null,'wrap'),t=el('div',null,'tree');t.innerHTML='<svg viewBox="0 0 760 370" aria-hidden="true"><g fill="none" stroke="#83947e" stroke-width="2"><path d="M68 55H232 M150 55V112H207V178 M529 55H686 M607 55V115H465V178 M607 115H644V178 M207 178H465 M336 178V242H111V307 M336 242H437V307 M274 242V307 M437 242H605V307"/></g></svg>';for(const [id,p] of Object.entries(people)){const b=btn(p[2],()=>person(id),'node');b.dataset.id=id;b.setAttribute('aria-pressed',String(selected===id));b.style.left=p[0]+'px';b.style.top=p[1]+'px';b.append(el('small',p[3]));t.append(b)}
-const apply=()=>{t.style.transform=`scale(${zoom})`;w.style.width=760*zoom+'px';w.style.height=370*zoom+'px'};for(const [label,d] of [['הגדל +',.2],['הקטן −',-.2],['התאם למסך',0]])tools.append(btn(label,()=>{zoom=d?Math.min(1.6,Math.max(.5,zoom+d)):Math.max(.5,Math.min(1,c.clientWidth/760));apply();if(!d)c.scrollLeft=0}));w.append(t);c.append(w);stage.append(tools,c,el('div','קווים מחברים זוגות והורים לילדיהם. זהו עץ חלקי, לא רשימה מלאה של בני המשפחה.','leg'));if(innerWidth<701&&zoom===1)zoom=Math.max(.5,Math.min(1,c.clientWidth/760));apply()}
-function render(){nav();stage.replaceChildren();const q=query.value.trim().toLowerCase();if(q){intro('חיפוש בארכיון','אנשים, מקומות ומקורות');const list=el('ul',null,'list');const add=(label,fn)=>{const li=el('li');li.append(btn(label,fn));list.append(li)};for(const [id,p] of Object.entries(people))if(p.slice(2,5).join(' ').toLowerCase().includes(q))add(p[2],()=>person(id));for(const d of Object.values(docs))if(d.slice(0,3).join(' ').toLowerCase().includes(q))add(d[0],()=>show(...d.slice(0,3),[Object.keys(docs).find(k=>docs[k]===d)]));for(const p of places)if(p.slice(0,3).join(' ').toLowerCase().includes(q))add(p[0],()=>show(...p));stage.append(list.childElementCount?list:el('p','לא נמצאו התאמות. נסה שם אחר.','intro'));return}
-if(active==='tree'){tree();return}if(active==='docs'){intro('מסמכים ועדויות','כרטיסי המקור פותחים את הרשומה באתר המחזיק בה.');const grid=el('div',null,'gallery');for(const [id,d] of Object.entries(docs)){const b=btn(null,()=>show(...d.slice(0,3),[id]),'doc');b.append(el('small',d[1]),el('strong',d[0]),el('span','פרטי המקור ←'));grid.append(b)}stage.append(grid);return}
-if(active==='time'){intro('ציר הזמן','פתח אירוע כדי לקרוא מה ידוע ומה עדיין לא ברור.');const u=el('ul',null,'list');for(const e of events){const li=el('li'),b=btn(null,()=>show(e[1],e[0],e[2],e[3]));b.append(el('span',e[0],'date'),el('span',e[1]));li.append(b);u.append(li)}stage.append(u);return}
-if(active==='places'){intro('מקומות בסיפור','מסלול סכמטי, לא מפה בקנה מידה. בחר מקום לקפיצה לפרטים.');const g=el('div',null,'places');for(const p of places){const b=btn(null,()=>show(...p));b.append(el('strong',p[0]),el('br'),el('small',p[1]));g.append(b)}stage.append(el('div',null,'mapline'),g);return}
-intro('משפחה במקומות מסתור','סיפור המשפחה במלחמה, כפי שהוא עולה מן המקורות.');const art=el('article',null,'story');for(const i of [1,2,3,4,5]){const e=events[i];art.append(el('div',e[0],'kicker'),el('h2',e[1]),el('p',e[2]),sources(e[3]))}stage.append(art)}
-query.addEventListener('input',()=>{ins.hidden=true;selected='';render()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ins.hidden)ins.querySelector('button').click()});render();
-</script></html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>אטלס משפחת שתל–פינקהוף · מסע של מאתיים שנה</title>
+  <meta name="description" content="אטלס וסיפור משפחת שתל–פינקהוף (שפנגנטל, לוב, פינקהוף, דה ביר): מספנגנברג ומאוד-ביירלנד לאמסטרדם, באטנבורג ובאר שבע." />
+  <style>
+    :root {
+      --ink: #222b25;
+      --dim: #556157;
+      --line: #cfc9b8;
+      --paper: #f7f4eb;
+      --card: #fffdf7;
+      --green: #1f513d;
+      --green-soft: #e6efe8;
+      --amber: #8a5614;
+      --amber-soft: #fdf2dc;
+      --red: #8c2626;
+      --red-soft: #fbe7e7;
+      --terra: #9e542a;
+      --shadow: 0 6px 20px rgba(34, 43, 37, 0.07);
+      --radius: 12px;
+      --font-body: "Assistant", "Heebo", "Rubik", Arial, sans-serif;
+      --font-head: "Frank Ruhl Libre", "David", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.large-text { font-size: 19.5px; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font-body);
+      line-height: 1.68;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      line-height: 1.18;
+      margin-top: 0;
+    }
+
+    a { color: var(--green); text-underline-offset: 3px; }
+    a:hover { color: var(--terra); }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 13px;
+      transition: background .15s ease, border-color .15s ease, transform .1s ease;
+    }
+    button:hover { background: var(--green-soft); border-color: var(--green); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2.5px solid var(--green);
+      outline-offset: 2px;
+    }
+    button[aria-selected="true"], button[aria-pressed="true"], button.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    button[aria-selected="true"] small, button[aria-pressed="true"] small, button.active small {
+      color: #dcebe1;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px clamp(14px, 3.5vw, 40px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .brand {
+      font: 700 clamp(1.15rem, 2.5vw, 1.55rem) var(--font-head);
+      color: var(--green);
+      letter-spacing: -.01em;
+    }
+    .brand-sub { font-size: 0.78rem; color: var(--dim); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #query {
+      width: min(55vw, 270px);
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 7px 12px;
+      border-radius: 9px;
+      min-height: 40px;
+    }
+
+    .pill-btn {
+      font-size: 0.86rem;
+      padding: 5px 11px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .notes-count {
+      background: var(--terra);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Main Grid */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    }
+    main:has(aside[hidden]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage {
+      min-width: 0;
+      padding: clamp(18px, 3.5vw, 42px);
+      background-image: radial-gradient(rgba(145, 154, 136, 0.28) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    aside#inspector {
+      border-inline-start: 1px solid var(--line);
+      background: var(--card);
+      padding: 22px;
+      position: sticky;
+      top: 66px;
+      height: calc(100vh - 66px);
+      overflow-y: auto;
+      box-shadow: -4px 0 18px rgba(34, 43, 37, 0.05);
+    }
+
+    aside .close {
+      float: left;
+      min-height: 34px;
+      padding: 3px 11px;
+      font-size: 0.85rem;
+    }
+    aside h2 { font-size: 1.65rem; margin: 10px 0 4px; }
+    aside h3 { font-size: 1.05rem; margin: 18px 0 6px; color: var(--green); }
+    aside ul { padding-inline-start: 20px; margin: 6px 0; }
+    aside li { margin-bottom: 6px; }
+
+    /* Intro & Typography */
+    .kicker {
+      color: var(--terra);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(16px, 2.5vw, 26px);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      max-width: 920px;
+    }
+    .intro h1 { font-size: clamp(1.7rem, 4vw, 2.75rem); margin: 6px 0 8px; }
+    .intro p { margin: 0 0 8px; color: var(--dim); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      vertical-align: middle;
+    }
+    .b-doc { background: var(--green-soft); color: var(--green); }
+    .b-lead { background: var(--amber-soft); color: var(--amber); }
+    .b-conf { background: var(--red-soft); color: var(--red); }
+
+    .meta { color: var(--dim); font-size: 0.9rem; margin: 4px 0 10px; }
+
+    /* Story View */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+      max-width: 920px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--green);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-align: right;
+      box-shadow: var(--shadow);
+    }
+    .stat-card strong {
+      display: block;
+      font: 700 1.2rem var(--font-head);
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .stat-card span { font-size: 0.88rem; color: var(--dim); }
+
+    .chapter {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(18px, 3vw, 32px);
+      margin-bottom: 20px;
+      max-width: 920px;
+      box-shadow: var(--shadow);
+    }
+    .chapter h2 { font-size: clamp(1.35rem, 2.8vw, 1.9rem); margin: 6px 0 12px; }
+    .chapter p { margin: 0 0 12px; }
+
+    blockquote.quote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-inline-start: 4px solid var(--terra);
+      background: #fbf7ed;
+      border-radius: 6px;
+      font-style: italic;
+    }
+    blockquote.quote footer {
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.84rem;
+      color: var(--dim);
+      font-weight: 700;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0 6px;
+      align-items: center;
+    }
+    .chip-label { font-size: 0.82rem; color: var(--dim); font-weight: 700; margin-inline-end: 4px; }
+    .chip {
+      min-height: 32px;
+      padding: 3px 10px;
+      font-size: 0.83rem;
+      border-radius: 999px;
+      background: #f4f7f4;
+    }
+
+    /* Tree View */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .tree-canvas {
+      overflow: auto;
+      max-height: 66vh;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overscroll-behavior: contain;
+    }
+    .tree-wrap { position: relative; direction: ltr; }
+    .tree-board {
+      position: relative;
+      width: 1220px;
+      height: 620px;
+      direction: ltr;
+      transform-origin: top left;
+    }
+    .tree-board svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .gen-label {
+      position: absolute;
+      right: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dim);
+      background: rgba(247, 244, 235, 0.9);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      direction: rtl;
+    }
+    .node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 152px;
+      min-height: 62px;
+      direction: rtl;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      line-height: 1.22;
+      padding: 7px 8px;
+      box-shadow: 0 2px 7px rgba(34, 43, 37, 0.08);
+      border-radius: 10px;
+    }
+    .node small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.73rem;
+      margin-top: 3px;
+      color: var(--dim);
+    }
+    .node.status-lead { border-style: dashed; border-color: var(--amber); background: #fffbf2; }
+    .node.status-conf { border-color: var(--red); }
+    .node.dimmed { opacity: 0.25; }
+
+    .siblings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .branch-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .branch-box h3 { margin-bottom: 10px; color: var(--green); }
+    .mini-list { display: flex; flex-direction: column; gap: 6px; }
+    .mini-person {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: right;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    /* Map View */
+    .map-shell {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-width: 980px;
+    }
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #eaf1ee 0%, #f4f2e8 55%, #f5efe0 100%);
+      border: 1px solid var(--line);
+    }
+    .map-pin { cursor: pointer; }
+    .map-pin circle { transition: r .15s ease, fill .15s ease; }
+    .map-pin:hover circle { r: 9; }
+    .route-path {
+      fill: none;
+      stroke: var(--terra);
+      stroke-width: 3;
+      stroke-dasharray: 7 5;
+      stroke-linecap: round;
+    }
+    .place-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      max-width: 980px;
+    }
+    .place-card {
+      text-align: right;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Timeline View */
+    .timeline-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tl-btn {
+      width: 100%;
+      text-align: right;
+      display: grid;
+      grid-template-columns: 108px 1fr auto;
+      gap: 12px;
+      align-items: baseline;
+      padding: 11px 14px;
+    }
+    .tl-date { font-weight: 700; color: var(--green); }
+
+    /* Sources & Lab View */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      max-width: 1040px;
+    }
+    .doc-card {
+      text-align: right;
+      padding: 14px;
+      border-top: 4px solid var(--green);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 138px;
+    }
+    .doc-card strong { font: 700 1.05rem var(--font-head); }
+
+    .mystery-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-inline-start: 5px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      max-width: 920px;
+      box-shadow: var(--shadow);
+    }
+    .mystery-box.conflict { border-inline-start-color: var(--red); }
+    .mystery-box.resolved { border-inline-start-color: var(--green); }
+
+    /* Family Notes View */
+    .notes-form {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      max-width: 780px;
+      display: grid;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .notes-form input, .notes-form select, .notes-form textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .note-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      max-width: 780px;
+    }
+
+    /* Bottom Sticky Nav */
+    nav#tabs {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(247, 244, 235, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 9px 10px;
+    }
+    nav#tabs button { padding: 6px 13px; font-weight: 600; }
+
+    /* Print Booklet Mode */
+    .print-only { display: none; }
+    @media print {
+      header, nav#tabs, aside#inspector, .toolbar, .no-print { display: none !important; }
+      main { display: block !important; }
+      .stage { background: none !important; padding: 0 !important; }
+      .chapter, .intro, .mystery-box { box-shadow: none !important; break-inside: avoid; border: 1px solid #ccc; }
+      .print-only { display: block !important; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+    }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: minmax(0, 1fr); }
+      aside#inspector {
+        position: static;
+        height: auto;
+        border-inline-start: 0;
+        border-top: 2px solid var(--green);
+      }
+      .tl-btn { grid-template-columns: 1fr; gap: 4px; }
+      #query { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <div class="brand">אטלס משפחת שתל–פינקהוף</div>
+      <div class="brand-sub">שפנגנטל · לוב · פינקהוף · דה ביר — 1783–2006</div>
+    </div>
+    <div class="header-actions">
+      <input id="query" type="search" aria-label="חיפוש אנשים, מקומות, אירועים ומקורות" placeholder="חיפוש שם, עיר, אירוע או מקור..." />
+      <button type="button" id="btnLarge" class="pill-btn" aria-pressed="false" title="הגדלת טקסט לקריאה נוחה">א+ טקסט מוגדל</button>
+      <button type="button" id="btnPrint" class="pill-btn" title="הדפסה או שמירה כ-PDF">🖨️ הדפסה / PDF</button>
+      <button type="button" id="btnNotesJump" class="pill-btn" title="הערות ותיקונים מהמשפחה">📌 הערות משפחה <span id="notesCount" class="notes-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="תצוגת האטלס"></section>
+    <aside id="inspector" aria-label="פרטים, הקשר ומקורות" hidden></aside>
+  </main>
+
+  <nav aria-label="תצוגות האטלס" id="tabs"></nav>
+
+  <script>
+  'use strict';
+
+  /* =========================================================================
+     VERIFIED SOURCES (Canonical URLs or explicit archival citations)
+     ========================================================================= */
+  const docs = {
+    mar: {
+      title: 'רישום הנישואים של יצחק ומרים (1930)',
+      meta: 'ארכיון צפון הולנד (NHA) · 13 בפברואר 1930',
+      note: 'רישום אזרחי רשמי: איזידור שפנגנטל (בן 29, רופא, בנם של וולף שפנגנטל ואנה לוב) ומריאן פינקהוף (בת 26, בתם של הרמנוס פינקהוף ואדלין דה ביר).',
+      url: 'https://hdl.handle.net/21.12102/621B888A5EF24462A8FD7947F43C4A66',
+      type: 'archive'
+    },
+    eng: {
+      title: 'מודעת האירוסין של איזידור ומריאן (1925)',
+      meta: 'Joods Monument · 1925',
+      note: 'מודעת האירוסין ההיסטורית של מריאן פינקהוף ואיזידור שפנגנטל באמסטרדם.',
+      url: 'https://www.joodsmonument.nl/nl/page/694721',
+      type: 'memorial'
+    },
+    yv: {
+      title: 'תיק חסידי אומות העולם — משפחות ואן בובן וואן דה בובנקאמפ',
+      meta: 'יד ושם · תיקים M.31.2/3470 ו-3471 · הוכרו 8.9.1986',
+      note: 'מתאר את המסתור של יצחק ומרים במשך 14 חודשים מתחת לעוגב בכנסייה בבאטנבורג, את הסתרת שתי הבנות בהאג ובבאטנבורג, ואת ליוויו של נחמיה בן ה-5 למסתור באמסטרדם על ידי אנטוניה ואן בובן.',
+      url: 'https://collections.yadvashem.org/en/righteous/4043106',
+      type: 'archive'
+    },
+    church: {
+      title: 'כנסיית סנט ויקטור הישנה בבאטנבורג',
+      meta: 'Verhaal van Gelderland · מורשת חלדרלנד',
+      note: 'מתאר את המסתור של איס ומרים שפנגנטל בכנסייה (ביום בכנסייה ובלילה ב"בית הספר הקטן" – het schooltje), את הקשר בסימנים עם השמש ובני זוגו ב-Custerie, ואת לוח הזיכרון עם פסוק התהילים שנחשף ב-1984.',
+      url: 'https://verhaalvangelderland.nl/verhalen/oude-sint-victorkerk-in-batenburg',
+      type: 'article'
+    },
+    is: {
+      title: 'דף המשפחה של איזידור שפנגנטל (יצחק שתל)',
+      meta: 'Joods Monument · רשומת שורד',
+      note: 'נולד 2.12.1900 באמסטרדם, כתובת פברואר 1941: Witte de Withstraat 13 huis. מציין פטירה בבאר שבע ב-20.9.1967.',
+      url: 'https://www.joodsmonument.nl/nl/page/468766/isidore-spangenthal',
+      type: 'memorial'
+    },
+    wb: {
+      title: 'רשומת איזידור שפנגנטל באוסף מחנה וסטרבורק',
+      meta: 'Herinneringscentrum Kamp Westerbork',
+      note: 'מציין תאריך פטירה 21.8.1967 בישראל (חודש עברי אחד לפני 20.9.1967). באותו מאגר נמצאה גם שגיאת ייבוא תאריכים אצל מרים.',
+      url: 'https://collecties.kampwesterbork.nl/persoon/https%3A%2F%2Fkampwesterbork.nl%2Fdata%2Fperson%2F18232079',
+      type: 'archive'
+    },
+    mi: {
+      title: 'מריאן שפנגנטל–פינקהוף (מרים שתל)',
+      meta: 'Joods Monument · רשומת שורדת',
+      note: 'רשומת ההנצחה והקישורים המשפחתיים של מרים.',
+      url: 'https://www.joodsmonument.nl/en/page/468767/marianne-spangenthal-pinkhof',
+      type: 'memorial'
+    },
+    miWiki: {
+      title: 'מרים שתל — ערך ביוגרפי (ויקיפדיה העברית)',
+      meta: 'ויקיפדיה · מקור משני',
+      note: 'מפרט את תאריכי חייה (12.12.1903 – 27.11.2006), הדוקטורט בביולוגיה, העלייה ב-1948, היצירה המוזיקלית (חיים אלכסנדר, פאול בן-חיים), הציור מ-1968 ואות יקירת באר שבע.',
+      url: 'https://he.wikipedia.org/wiki/%D7%9E%D7%A8%D7%99%D7%9D_%D7%A9%D7%AA%D7%9C',
+      type: 'secondary'
+    },
+    imi: {
+      title: 'המכון למוזיקה ישראלית (IMI) — יצירות מרים שתל',
+      meta: 'Israel Music Institute · קטלוג יצירות',
+      note: 'יצירות מקהלה שיצאו לאור והוקלטו: "שלום עליכם", "השבעתי אתכם" (1975), "הד", "קינה", ופרקי תהילים (ק"ד, קל"ג).',
+      url: 'https://www.israelimusic.org.il/',
+      type: 'archive'
+    },
+    beer: {
+      title: 'חוברת יקירי באר שבע (1988 / תשמ"ח)',
+      meta: 'עיריית באר שבע · סריקה עירונית',
+      note: 'מתעדת את עליית יצחק באפריל 1948, שירותו במלחמת העצמאות, עליית מרים והילדים באוקטובר 1948 (חצי שנה בקיבוץ יבנה), ותפקידו של יצחק כרופא קופ"ח הראשון והרופא המחוזי הראשון בבאר שבע.',
+      url: 'https://beer7.localtimeline.com/images/localstory/128/sess19881534180982.jpg',
+      type: 'municipal'
+    },
+    doron: {
+      title: 'פרופ׳ חיים דורון — "הדרך שלי במערכת הבריאות"',
+      meta: 'המכון הלאומי לחקר שירותי הבריאות (israelhpr.org.il)',
+      note: 'עדות ראשונה ממפגש ב-1952 עם ד"ר יצחק שתל בבאר שבע: "רופא שומר מצוות מהולנד, הרופא המחוזי של קופת החולים בנגב... שתל טען שהוא הרופא והמוהל הראשון בנגב מאז אברהם אבינו; ואכן, גם את בננו הבכור הוא מל בזמנו."',
+      url: '',
+      type: 'article'
+    },
+    phd: {
+      title: 'עבודת הדוקטורט של מריאן פינקהוף (1929/1930)',
+      meta: 'אוניברסיטת אמסטרדם · Recueil des travaux botaniques néerlandais כרך 26',
+      note: '"Untersuchungen über die Umfallkrankheit der Tulpen" (מחקר על מחלת הקריסה של צבעונים), בהנחיית פרופ׳ תאודור וויוורס. ההגנה הרשמית התקיימה ב-15 בינואר 1930 — חודש לפני חתונתה.',
+      url: '',
+      type: 'archive'
+    },
+    nli: {
+      title: 'ארכיון מרים שתל והתכתבות עם פאול בן-חיים',
+      meta: 'הספרייה הלאומית בירושלים (NLI)',
+      note: 'כולל את "ארכיון מרים שתל" (חומרים ויצירות מ-1950 ואילך), מכתבים בכתב ידה לפאול בן-חיים (1963), והקלטת קונצרט "נשים כותבות מוסיקה" (2001).',
+      url: '',
+      type: 'archive'
+    },
+    ada: {
+      title: 'דף ההנצחה של אדה שפנגנטל (1932–1943)',
+      meta: 'Joods Monument · רשומת הנצחה',
+      note: 'נולדה 8.7.1932 באמסטרדם; תאריך מוות רשמי 25.1.1943 באושוויץ בגיל 10. מקושרת לשחזור המשלוח מאפלדורן (22.1.1943).',
+      url: 'https://www.joodsmonument.nl/en/page/154867/ada-spangenthal',
+      type: 'memorial'
+    },
+    tr: {
+      title: 'שחזור המשלוח מאפלדורן (22 בינואר 1943)',
+      meta: 'Historiek · מחקר היסטורי',
+      note: 'מחקר על פינוי המוסד היהודי Het Apeldoornsche Bosch ישירות לאושוויץ ללא מעבר בווסטרבורק, ועל הקושי לשחזר את רשימת כ-1,080 המטופלים ואנשי הצוות.',
+      url: 'https://historiek.net/het-apeldoornsche-boschtransport-van-22-januari-1943/146932/',
+      type: 'article'
+    },
+    wo: {
+      title: 'וולף שפנגנטל הבן (1931–1941)',
+      meta: 'Joods Monument · רשומת הנצחה (#235518)',
+      note: 'בנם של יצחק ומרים, גר ב-Witte de Withstraat 13 huis. סיבת פטירתו בגיל 10 ב-1941 טרם נמצאה ברשת.',
+      url: 'https://www.joodsmonument.nl/nl/page/235518/wolf-spangenthal',
+      type: 'memorial'
+    },
+    wolfSr: {
+      title: 'וולף שפנגנטל האב (1862–1942)',
+      meta: 'Joods Monument · רשומת הנצחה (#529258)',
+      note: 'יליד ספנגנברג, גרמניה (14.5.1862), התאזרח בהולנד ב-1898, סוחר וממנהיגי הקהילה באמסטרדם. נספה במונוביץ (אושוויץ III) ב-1.10.1942 בגיל 80.',
+      url: 'https://www.joodsmonument.nl/en/page/529258/wolf-spangenthal',
+      type: 'memorial'
+    },
+    hippo: {
+      title: 'Spangenthal, verhaal achter een gesp (סיפור העסק המשפחתי)',
+      meta: 'Hippomobiel Erfgoed · מחקר היסטורי הולנדי',
+      note: 'מתעד את הקמת Spangenthal & Co. (1887) על ידי וולף ואחיו לוי — הסיטונאות הגדולה באמסטרדם לאביזרי רתמות — ואת תואר ה"חבר" שקיבל וולף מהרב הראשי ב-1937.',
+      url: '',
+      type: 'article'
+    },
+    jac: {
+      title: 'יעקובוס שפנגנטל (1903–1943)',
+      meta: 'Joods Monument · רשומת הנצחה (#550275)',
+      note: 'אחיו הצעיר של יצחק. נישא ביולי 1942 לזלמה אנה בוס; שניהם נרצחו בסוביבור ב-4.6.1943.',
+      url: 'https://www.joodsmonument.nl/en/page/550275/jacobus-spangenthal',
+      type: 'memorial'
+    },
+    jokos: {
+      title: 'משפחת שפנגנטל ותיק הפיצויים JOKOS 6956',
+      meta: 'Joods Monument · רשומת משפחה',
+      note: 'מתעד את הכתובת Witte de Withstraat 13 huis ואת תיק הפיצויים בארכיון אמסטרדם.',
+      url: 'https://www.joodsmonument.nl/nl/page/477039/spangenthal-and-his-family',
+      type: 'memorial'
+    },
+    her: {
+      title: 'ד"ר הרמנוס פינקהוף (1863–1943)',
+      meta: 'Joods Monument · רשומת הנצחה (#214429)',
+      note: 'רופא באמסטרדם, מחבר המילון הרפואי ההולנדי Pinkhof Geneeskundig woordenboek. נפטר בווסטרבורק ב-16.7.1943 ונקבר מחדש במיודרברג ב-2.11.1945.',
+      url: 'https://www.joodsmonument.nl/en/page/214429/hermanus-pinkhof',
+      type: 'memorial'
+    },
+    cl: {
+      title: 'קלרה אשר–פינקהוף (1896–1984)',
+      meta: 'Jewish Women’s Archive · ערך אנציקלופדי',
+      note: 'סופרת ויקירת חיפה, מחברת "ילדי-כוכבים" ו"רקדנית בלי רגליים". שרדה את ברגן-בלזן ועלתה ארצה ביולי 1944 במשלוח 222.',
+      url: 'https://jwa.org/encyclopedia/article/pinkhof-clara-asscher',
+      type: 'secondary'
+    },
+    clMar: {
+      title: 'רישום נישואי קלרה פינקהוף והרב אברהם אשר (1919)',
+      meta: 'Open Archieven · 3 באפריל 1919',
+      note: 'תיעוד אזרחי של נישואי אחותה הבכורה של מרים באמסטרדם.',
+      url: 'https://www.openarchieven.nl/nha:fb99eb2b-9747-468f-b59c-dcbfb0c79e32',
+      type: 'archive'
+    },
+    men: {
+      title: 'מנחם פינקהוף וקבוצת וסטרוויל',
+      meta: 'ויקיפדיה האנגלית · המחתרת ההולנדית-יהודית',
+      note: 'בנו של סאלי פינקהוף (אחיינה של מרים!). ממנהיגי קבוצת וסטרוויל שהצילה מאות חלוצים וילדים יהודים בהולנד. נישא למרים ווטרמן–פינקהוף ועלה לחיפה.',
+      url: 'https://en.wikipedia.org/wiki/Menachem_Pinkhof',
+      type: 'secondary'
+    },
+    film: {
+      title: 'סרט החתונה של אליעזר אשר ופלורי טל (14 ביוני 1942)',
+      meta: 'Apparatus Journal · מאמרה של אפרת קומיסר (יד ושם)',
+      note: 'מזהה את יצחק ומרים בסרט החתונה הביתי שבו החתן (בן קלרה) והכלה (בת גרטה) הם אחיין של מרים ואחיינית של יצחק!',
+      url: 'https://doi.org/10.17892/app.2016.0002-3.85',
+      type: 'article'
+    },
+    wed2: {
+      title: 'תערוכת יד ושם: חתונת אסתר פינקהוף והנרי אשר (6 באוגוסט 1942)',
+      meta: 'יד ושם · תצלומי החתונה בטלאי הצהוב',
+      note: 'אירוע נפרד מסרט החתונה של יוני 1942: אסתר הייתה בתו של מאיר פינקהוף (אחיינית של מרים). שרדה ועלתה לישראל.',
+      url: 'https://www.yadvashem.org/he/exhibitions/personal-milestones/amsterdam-pinkhof-asscher.html',
+      type: 'archive'
+    },
+    pk: {
+      title: 'אוסף מסמכי משפחת פינקהוף–ווטרמן',
+      meta: 'יד ושם · תיק ארכיוני 5090883',
+      note: 'כולל תיעוד משפחתי של ענף פינקהוף, לרבות הודעת הכללתה של אדלין דה ביר ברשימת חילופי ארץ ישראל (18.11.1943).',
+      url: 'https://collections.yadvashem.org/en/documents/5090883',
+      type: 'archive'
+    },
+    jo: {
+      title: 'תיק יוזף פינקהוף (אחיה הצעיר של מרים)',
+      meta: 'יד ושם · תיק ארכיוני 6421477',
+      note: 'מסמכים ותכתובות של יוזף (1906–1945). אין לבלבל בין בתו עדה פינקהוף (ששרדה ועלתה לחיפה) לבין אדה שפנגנטל (שנרצחה באושוויץ).',
+      url: 'https://collections.yadvashem.org/en/documents/6421477',
+      type: 'archive'
+    },
+    refua: {
+      title: 'רופאים לכפר, לספר ואזורי הפיתוח',
+      meta: 'ויקירפואה · סקירה היסטורית רפואית',
+      note: 'הקשר היסטורי לרפואה הציבורית החלוצית בנגב ובבאר שבע בשנותיה הראשונות של המדינה.',
+      url: 'https://www.wikirefua.org.il/w/index.php/%D7%A8%D7%A4%D7%95%D7%90%D7%AA_%D7%94%D7%A7%D7%94%D7%99%D7%9C%D7%94_%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C_-_%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D_%D7%9C%D7%9B%D7%A4%D7%A8_%D7%9C%D7%A1%D7%A4%D7%A8_%D7%95%D7%90%D7%96%D7%95%D7%A8%D7%99_%D7%94%D7%A4%D7%99%D7%AA%D7%95%D7%97_-_Community_medicine_in_israel_-_physicians_in_the_rural_and_development_areas',
+      type: 'secondary'
+    }
+  };
+
+  /* =========================================================================
+     PEOPLE DATABASE (Multi-generation, both branches + household)
+     status: 'doc' (verified), 'lead' (secondary/unverified), 'conf' (open conflict)
+     ========================================================================= */
+  const people = {
+    // Generation 1 — Great-Grandparents (Origins)
+    herz: {
+      name: 'הרץ לוי שפנגנטל', latin: 'Herz Levi Spangenthal', dates: '1821–1882',
+      rel: 'סבו של יצחק מצד אביו (דור ראשון)', branch: 'spangenthal', status: 'doc',
+      pos: [100, 68],
+      bio: 'נולד וחי בעיירה ספנגנברג (Spangenberg) שבצפון הסה, גרמניה — מקור שם המשפחה שפנגנטל. נישא לגודל בכרך ב-28 באוקטובר 1846. בנו וולף היגר לאמסטרדם בסוף המאה ה-19.',
+      refs: ['wolfSr', 'hippo']
+    },
+    gudel: {
+      name: 'גודל בכרך', latin: 'Güdel Bachrach', dates: '1825–1872',
+      rel: 'סבתו של יצחק מצד אביו (דור ראשון)', branch: 'spangenthal', status: 'doc',
+      pos: [262, 68],
+      bio: 'נולדה בנוישטאדט (הסה, גרמניה) ונפטרה בספנגנברג. אמו של וולף שפנגנטל ואחיו לוי.',
+      refs: ['wolfSr']
+    },
+    mozes: {
+      name: 'מוזס לוב ואסטלה פולאק', latin: 'Mozes Lob & Estella Polak', dates: '1838 / 1847',
+      rel: 'סבו וסבתו של יצחק מצד אמו (דור ראשון)', branch: 'spangenthal', status: 'doc',
+      pos: [435, 68],
+      bio: 'מוזס לוב (יליד אמסטרדם, נשיא-רגנט של בית היתומים היהודי Megadlé Jethomim) ואסטלה פולאק (ילידת אוטרכט) נישאו ב-1865. מלבד אנה (אמו של יצחק), בנם יעקובוס ("קובוס") לוב ייסד את מפעל הקרמיקה האמנותית הנודע "De Distel".',
+      refs: ['mar']
+    },
+    meijerSr: {
+      name: 'מאיר פינקהוף וקלארטיה ביר', latin: 'Meijer Pinkhof & Klaartje Beer', dates: '1823–1903 / 1825–1906',
+      rel: 'סבו וסבתה של מרים מצד אביה (דור ראשון)', branch: 'pinkhof', status: 'doc',
+      pos: [770, 68],
+      bio: 'מאיר נולד באאוד-ביירלנד (בנו של סלומון פינקהוף, יליד 1783 במינכוויילר שבגרמניה, שרשם רשמית את שם המשפחה Pinkhof ב-31.12.1811). קלארטיה ביר נולדה באמסטרדם. נישאו בזאלטבומל ב-1852 וגידלו את ד"ר הרמנוס פינקהוף ברוטרדם.',
+      refs: ['her']
+    },
+    salomonDB: {
+      name: 'סלומון דה ביר וסופי אנדריס', latin: 'Salomon Levie de Beer & Sophie Andries', dates: '1825 / נישאו 1852',
+      rel: 'סבו וסבתה של מרים מצד אמה (דור ראשון)', branch: 'pinkhof', status: 'doc',
+      pos: [1035, 68],
+      bio: 'סלומון לוי דה ביר (יליד אוטרכט) היה סוחר אבן ושיש בולט באמסטרדם שהקים ב-1881 את הבניין ההיסטורי באמסטל 107–111 (לימים בית העם היהודי "בית עם"). בנם לאונרד (דודה של מרים) נישא לבתו של הרב הראשי יוסף צבי דינר.',
+      refs: ['her', 'pk']
+    },
+
+    // Generation 2 — Grandparents
+    wolfSr: {
+      name: 'וולף שפנגנטל (האב)', latin: 'Wolf Spangenthal', dates: '1862–1942',
+      rel: 'אביו של יצחק', branch: 'spangenthal', status: 'doc',
+      pos: [181, 200],
+      bio: 'נולד בספנגנברג (גרמניה, 14.5.1862; במקור משני 14.3), התאזרח בהולנד ב-1898. ייסד עם אחיו לוי את Spangenthal & Co. — הסיטונאות הגדולה באמסטרדם לאביזרי רתמות. גבאי בית הכנסת ב-Jacob Obrechtplein ובעל תואר הכבוד "חבר" (1937). נספה במונוביץ (אושוויץ III) ב-1.10.1942 בגיל 80.',
+      refs: ['wolfSr', 'hippo', 'is']
+    },
+    anna: {
+      name: 'אנה לוב', latin: 'Anna Spangenthal-Lob', dates: '1868–1936',
+      rel: 'אמו של יצחק', branch: 'spangenthal', status: 'doc',
+      pos: [435, 200],
+      bio: 'נולדה באמסטרדם ב-1868, נישאה לוולף שפנגנטל ב-25 באוקטובר 1893. התגוררו ב-Plantage Middenlaan 86 וגידלו שבעה ילדים. נפטרה ב-1936, לפני מלחמת העולם השנייה (היום המדויק ב-1936 שנוי במחלוקת בין 10.2 ל-23.12).',
+      refs: ['mar', 'wolfSr']
+    },
+    her: {
+      name: 'ד"ר הרמנוס פינקהוף', latin: 'Dr. Hermanus Pinkhof', dates: '1863–1943',
+      rel: 'אביה של מרים', branch: 'pinkhof', status: 'doc',
+      pos: [770, 200],
+      bio: 'נולד ברוטרדם (10.5.1863), רופא באמסטרדם (Amstelkade 173), תלמיד חכם, חוקר אתיקה רפואית ומחבר המילון הרפואי התקני של הולנד עד היום — Pinkhof Geneeskundig woordenboek (1923). נפטר במחנה המעבר וסטרבורק ב-16.7.1943 בגיל 80 ונקבר מחדש במיודרברג ב-1945.',
+      refs: ['her', 'pk']
+    },
+    adeline: {
+      name: 'אדלין דה ביר', latin: 'Adeline Pinkhof-de Beer', dates: '1867–1967',
+      rel: 'אמה של מרים (חיה עד גיל 100!)', branch: 'pinkhof', status: 'doc',
+      pos: [1035, 200],
+      bio: 'נולדה באוטרכט (3.6.1867), מורה לפסנתר. נישאה להרמנוס ב-1891 וילדה שמונה ילדים. שרדה את מחנות וסטרבורק וברגן-בלזן (הוכנסה לרשימת חילופי ארץ ישראל ב-18.11.1943), עלתה לישראל ונפטרה בבאר שבע ב-20 בספטמבר 1967 בגיל 100.',
+      refs: ['her', 'pk']
+    },
+
+    // Generation 3 — Yitzhak, Miriam & Key Siblings on Tree
+    greta: {
+      name: 'גרטה טל–שפנגנטל', latin: 'Margaretha Tal-Spangenthal', dates: '1894–1971',
+      rel: 'אחותו הבכורה של יצחק', branch: 'spangenthal', status: 'doc',
+      pos: [110, 340],
+      bio: 'נישאה לפיליפ ("פליקס") טל (1918). שרדו במסתור ברנן/אכטרברג; עלתה לישראל ב-1947. בתם פלורי נישאה לאליעזר אשר (בן אחותה של מרים!) בסרט החתונה המפורסם מ-1942. בנם וילי טל היה אח פסיכיאטרי באפלדורן ונספה באושוויץ עם מטופליו.',
+      refs: ['film', 'wolfSr']
+    },
+    iz: {
+      name: 'ד"ר יצחק שתל', latin: 'Dr. Isidore "Ies" Spangenthal', dates: '1900–1967',
+      rel: 'אב המשפחה — ענף שתל', branch: 'core', status: 'conf',
+      pos: [330, 340],
+      bio: 'נולד באמסטרדם (2.12.1900), רופא, יו"ר תנועת ההכשרה "דת וארץ". בינואר 1942 נטש במחאה את ועדת הסלקציה לעבודות כפייה בבורסת היהלומים. הסתתר עם מרים בכנסיית סנט ויקטור בבאטנבורג (1943–1944). עלה באפריל 1948, שירת במלחמת העצמאות והיה רופא קופ"ח הראשון והרופא המחוזי הראשון בבאר שבע ("הרופא והמוהל הראשון בנגב מאז אברהם אבינו"). תאריך פטירתו המדויק שנוי במחלוקת בין 20.9.1967 (ט"ו באלול) ל-21.8.1967 (ט"ו באב).',
+      refs: ['mar', 'eng', 'is', 'wb', 'yv', 'church', 'beer', 'doron', 'film', 'jokos']
+    },
+    mi: {
+      name: 'ד"ר מרים שתל', latin: 'Dr. Marianne Schifra "Jannie" Pinkhof', dates: '1903–2006',
+      rel: 'אם המשפחה — ענף פינקהוף (חיה עד גיל 102!)', branch: 'core', status: 'doc',
+      pos: [670, 340],
+      bio: 'נולדה באמסטרדם (12.12.1903). קיבלה דוקטורט בביולוגיה מאוניברסיטת אמסטרדם (הגנה ב-15.1.1930, חודש לפני חתונתה!) על מחלת הקריסה של צבעונים. הסתתרה עם יצחק בכנסייה בבאטנבורג, עלתה עם הילדים באוקטובר 1948 (קיבוץ יבנה → באר שבע). מלחינת יצירות מקהלה (למדה אצל חיים אלכסנדר ופאול בן-חיים; ארכיון בספרייה הלאומית), ציירת מ-1968 ויקירת באר שבע (1988). נפטרה ב-27.11.2006 בגיל 102 ונטמנה בבית העלמין הישן בבאר שבע.',
+      refs: ['mar', 'mi', 'miWiki', 'phd', 'yv', 'church', 'beer', 'imi', 'nli', 'film']
+    },
+    clara: {
+      name: 'קלרה אשר–פינקהוף', latin: 'Clara Asscher-Pinkhof', dates: '1896–1984',
+      rel: 'אחותה הבכורה של מרים', branch: 'pinkhof', status: 'doc',
+      pos: [890, 340],
+      bio: 'סופרת ומורה נודעת, אלמנת הרב אברהם אשר (רבה של חרונינגן). שרדה את ברגן-בלזן ועלתה ארצה ביולי 1944 ב"משלוח 222" (חילופי הטמפלרים). כתבה את "ילדי-כוכבים" (Sterrekinderen) ואת האוטוביוגרפיה "רקדנית בלי רגליים" (תורגמה לעברית 1971). בנה אליעזר נישא לאחייניתו של יצחק (פלורי טל).',
+      refs: ['cl', 'clMar', 'film', 'pk']
+    },
+    sallie: {
+      name: 'סאלי פינקהוף', latin: 'Salomon "Sallie" Pinkhof', dates: '1893–1945',
+      rel: 'אחיה של מרים · אביו של מנחם פינקהוף', branch: 'pinkhof', status: 'doc',
+      pos: [1090, 340],
+      bio: 'עיתונאי, משורר ומזכירו האישי של אברהם אשר (מיושבי ראש היודנראט — להבדיל מגיסו הרב אברהם אשר, בעלה של קלרה). כתב שירה בברגן-בלזן ששרדה ופורסמה ב-1946 (גיבור הספר De Dromer). נספה באורניינבורג/זקסנהאוזן (31.1.1945). בנו מנחם פינקהוף היה ממנהיגי המחתרת ההולנדית "קבוצת וסטרוויל"!',
+      refs: ['her', 'men', 'pk']
+    },
+
+    // Generation 4 — Children of Yitzhak & Miriam (+ Notable Cousins)
+    wo: {
+      name: 'וולף שפנגנטל (הבן)', latin: 'Wolf (Zeev) Spangenthal', dates: '1931–1941',
+      rel: 'בנם הבכור של יצחק ומרים', branch: 'core', status: 'doc',
+      pos: [140, 505],
+      bio: 'בנם הבכור של יצחק ומרים (לפי Geni נולד 11.1.1931). גר עם המשפחה ב-Witte de Withstraat 13 huis באמסטרדם. נפטר ב-1941 בגיל 10; סיבת פטירתו והתאריך המדויק טרם אותרו במרשם האזרחי הפתוח. אין לבלבל בינו לבין סבו וולף (1862–1942).',
+      refs: ['wo', 'is', 'jokos']
+    },
+    ada: {
+      name: 'אדה שפנגנטל', latin: 'Ada Spangenthal', dates: '1932–1943',
+      rel: 'בתם של יצחק ומרים', branch: 'core', status: 'doc',
+      pos: [320, 505],
+      bio: 'נולדה ב-8 ביולי 1932 באמסטרדם. נרצחה באושוויץ בגיל 10; 25 בינואר 1943 הוא התאריך הרשמי, והרשומה מקשרת אותה לשחזור המשלוח הישיר מהמוסד היהודי Het Apeldoornsche Bosch (22.1.1943), שבו עבד גם בן-דודה וילי טל. אין לבלבל עם בת-דודתה עדה פינקהוף (בת יוזף, ששרדה).',
+      refs: ['ada', 'tr', 'jokos']
+    },
+    rosaChild: {
+      name: 'רוזה / שושנה', latin: 'Rosa / Shoshanna Spangenthal', dates: '1935? (קצה-חוט משני)',
+      rel: 'בת מועמדת של יצחק ומרים (דורש אימות)', branch: 'core', status: 'lead',
+      pos: [500, 505],
+      bio: 'תיק יד ושם מזכיר שתי בנות ששרדו במסתור בהאג ובבאטנבורג ללא שמותיהן. ב-Geni מופיעה בת בשם Rosa (ילידת 15.1.1935), ובאתר lima-city.de מופיעה Shoshanna (המקבילה העברית לרוזה). טרם אומת במסמך אזרחי — נשמח לאימות מהמשפחה!',
+      refs: ['yv', 'miWiki']
+    },
+    ne: {
+      name: 'נחמיה שתל', latin: 'Nehemja Spangenthal', dates: '1936? · שרד',
+      rel: 'בנם של יצחק ומרים (מתועד בתיק יד ושם)', branch: 'core', status: 'doc',
+      pos: [680, 505],
+      bio: 'מזוהה בשמו המפורש בתיק חסידי אומות העולם (יד ושם #4043106) כ"בנם בן ה-5 נחמיה" ביולי 1942 (תואם במדויק לתאריך הלידה 10.8.1936 ב-Geni!). אנטוניה ואן בובן ליוותה אותו אישית למסתור בטוח באמסטרדם, שם נשאר עד השחרור.',
+      refs: ['yv', 'is', 'mi']
+    },
+    channa: {
+      name: 'חנה (והדסה?)', latin: 'Channa (& Hadassa?) Spangenthal', dates: '1939? (קצה-חוט משני)',
+      rel: 'בנות מועמדות של יצחק ומרים (דורש אימות)', branch: 'core', status: 'lead',
+      pos: [860, 505],
+      bio: 'ב-Geni מופיעה בת בשם Channa (ילידת 1.5.1939 באמסטרדם), ובאתר lima-city.de מופיעות Channa וגם Hadassa. ויקיפדיה מציינת שליצחק ומרים היו שבעה ילדים. נשמח לאימות המשפחה כדי להשלים את הרשימה במדויק!',
+      refs: ['yv', 'miWiki']
+    },
+    menachem: {
+      name: 'מנחם פינקהוף', latin: 'Menachem Pinkhof (קבוצת וסטרוויל)', dates: '1920–1969',
+      rel: 'אחיינה של מרים (בנו של סאלי)', branch: 'pinkhof', status: 'doc',
+      pos: [1090, 505],
+      bio: 'ממנהיגי המחתרת ההולנדית-יהודית "קבוצת וסטרוויל" לצד יופ וסטרוויל ורעייתו מרים ווטרמן–פינקהוף (1916–2011). הציל מאות חלוצים וילדים יהודים והבריח עשרות דרך צרפת וספרד. שרד את ברגן-בלזן ו"הרכבת האבודה" (אפריל 1945) ועלה לחיפה.',
+      refs: ['men', 'pk']
+    },
+
+    // Additional siblings (shown in the detailed siblings panels & searchable!)
+    max: {
+      name: 'מקס שפנגנטל', latin: 'Max Spangenthal', dates: '1894/5–1975',
+      rel: 'אחיו של יצחק (שרד בהולנד)', branch: 'spangenthal', status: 'doc',
+      bio: 'שרד במסתור בהולנד ונשאר באוטרכט. נישא ב-1948 לדורה מנדלס (1905–2006). (אין לבלבל עם מקס מאיר שפנגנטל, 1910–1999, שעלה לישראל.)',
+      refs: ['wolfSr']
+    },
+    estella: {
+      name: 'אסטלה קאוט–שפנגנטל', latin: 'Estella Kuijt-Spangenthal', dates: '1896–1943',
+      rel: 'אחותו של יצחק (נספתה בשואה)', branch: 'spangenthal', status: 'doc',
+      bio: 'חיה בלייוורדן עם בעלה אברהם קאוט (מורה לגרמנית) וילדיהם סופיה ווילי. כל ארבעת בני המשפחה גורשו דרך וסטרבורק ונרצחו באושוויץ ב-12 בפברואר 1943.',
+      refs: ['wolfSr']
+    },
+    rosaSib: {
+      name: 'רוזה שפנגנטל', latin: 'Rosa Spangenthal', dates: '1898–1923',
+      rel: 'אחותו של יצחק (נפטרה לפני השואה)', branch: 'spangenthal', status: 'doc',
+      bio: 'נפטרה בצעירותה ב-1923 בגיל 24–25, הרבה לפני מלחמת העולם השנייה (תיקון חשוב לרישומים מוקדמים).',
+      refs: ['wolfSr']
+    },
+    hugo: {
+      name: 'הוגו שפנגנטל', latin: 'Hugo Spangenthal', dates: '1899–1944',
+      rel: 'אחיו של יצחק (נספה בגולשאו)', branch: 'spangenthal', status: 'doc',
+      bio: 'מיופה כוח באמסטרדם. נשלח לטרזיינשטט ומשם לאושוויץ/גולשאו, שם נספה ב-30.12.1944. אשתו לני גארקוקן ובניהם וילפרד (לימים פילנתרופ מוכר בסורינאם, הולנד וישראל — ADI Negev) ומישל שרדו את טרזיינשטט.',
+      refs: ['wolfSr']
+    },
+    jacobus: {
+      name: 'יעקובוס שפנגנטל', latin: 'Jacobus Spangenthal', dates: '1903–1943',
+      rel: 'אחיו הצעיר של יצחק (נספה בסוביבור)', branch: 'spangenthal', status: 'doc',
+      bio: 'סוחר באמסטרדם. נישא ביולי 1942 לזלמה אנה ("אנני") בוס; שניהם נרצחו בסוביבור ב-4 ביוני 1943.',
+      refs: ['jac', 'wolfSr']
+    },
+    meijer: {
+      name: 'מאיר פינקהוף', latin: 'Meijer Pinkhof', dates: '1892–1943',
+      rel: 'אחיה הבכור של מרים (נספה בסוביבור)', branch: 'pinkhof', status: 'doc',
+      bio: 'חוקר ומורה למדעי הטבע באוניברסיטת אמסטרדם. נרצח בסוביבור (23.7.1943) עם אשתו מריאן אופנהיים ושלוש בנותיהם. בתו אסתר רוזה (לוטן) שרדה — תצלומי חתונתה בטלאי הצהוב (6.8.1942) מוצגים ביד ושם.',
+      refs: ['her', 'wed2']
+    },
+    jacobP: {
+      name: 'ד"ר יעקב פינקהוף', latin: 'Dr. Jacob Pinkhof', dates: '1895–1942',
+      rel: 'אחיה של מרים (רופא עיניים)', branch: 'pinkhof', status: 'doc',
+      bio: 'רופא עיניים ומנהיג בתנועת הצופים היהודית. התאבד עם אשתו ברנקה אשר ושלושת ילדיהם בספטמבר 1942 באמסטרדם כדי לא ליפול בידי הגרמנים.',
+      refs: ['her']
+    },
+    leonard: {
+      name: 'לאונרד ("לאו") פינקהוף', latin: 'Leonard Pinkhof', dates: '1898–1943',
+      rel: 'אחיה של מרים (אמן ומאייר)', branch: 'pinkhof', status: 'doc',
+      bio: 'אמן, מאייר ומורה לציור בדן הלדר (לוח זיכרון נחנך לזכרו ב-2017). נרצח בסוביבור (23.7.1943) עם אשתו בטסי קוקוק וארבעת ילדיהם.',
+      refs: ['her']
+    },
+    sophie: {
+      name: 'סופי ("פיטיה") פינקהוף', latin: 'Sophie Pinkhof', dates: '1900–1980/1987',
+      rel: 'אחותה של מרים (עלתה מוקדם ארצה)', branch: 'pinkhof', status: 'conf',
+      bio: 'עלתה לארץ ישראל לפני השואה (לפי חלק מהרישומים כבר ב-1916) וחיה בירושלים ובתל אביב. שנת פטירתה מצוינת כ-1980 ב-Joods Amsterdam וכ-1987 באוסף וסטרבורק.',
+      refs: ['her', 'pk']
+    },
+    jozef: {
+      name: 'יוזף פינקהוף', latin: 'Jozef Pinkhof', dates: '1906–1945',
+      rel: 'אחיה הצעיר של מרים (נספה בברגן-בלזן)', branch: 'pinkhof', status: 'doc',
+      bio: 'רואה חשבון באמסטרדם; נספה בברגן-בלזן (7.1.1945) ואשתו רוזה אשר נספתה שם באפריל 1945. שתי בנותיהם, עדה (בונדי, חיפה) ולאה רות (גולן, קיבוץ סעד), שרדו ועלו ארצה.',
+      refs: ['jo', 'her']
+    }
+  };
+
+  /* =========================================================================
+     STORY CHAPTERS (Written for any family member with zero prior context!)
+     ========================================================================= */
+  const chapters = [
+    {
+      id: 'ch1',
+      kicker: 'פרק א׳ · 1783–1930',
+      title: 'שני שורשים: מהעיירות בגרמניה אל לב הקהילה באמסטרדם',
+      body: [
+        'האטלס הזה בנוי סביב סיפור חייהם של סבא יצחק שתל (לשעבר ד"ר איזידור שפנגנטל — השם "שתל" הוא עיברות של "שפנגנטל") וסבתא מרים שתל (לבית מריאן פינקהוף). הסיפור מתחיל הרבה לפני באר שבע — בשני ענפים יהודיים משכילים ומעורבים מאוד שהגיעו להולנד מגרמניה ונפגשו באמסטרדם.',
+        'בצד של סבא יצחק (איזידור שפנגנטל), שם המשפחה מגיע מהעיירה ספנגנברג (Spangenberg) שבצפון הסה, גרמניה. אביו, וולף שפנגנטל, נולד שם ב-1862, עבר לאמסטרדם והקים עם אחיו לוי את בית המסחר Spangenthal & Co. — הסיטונאות הגדולה בעיר לאביזרי רתמות וסוסים. הוא נישא לאנה לוב (בת למשפחה אמסטרדמית בולטת; אחיה יעקובוס ייסד את מפעל הקרמיקה האמנותית הנודע "De Distel") והפך לגבאי ומנהיג קהילתי שקיבל מהרב הראשי את תואר הכבוד "חבר".',
+        'בצד של סבתא מרים (מריאן פינקהוף), השושלת מתחילה בסלומון פינקהוף, שנולד במינכוויילר שבגרמניה ב-1783 ורשם רשמית את שם המשפחה באאוד-ביירלנד ב-1811. אביה של מרים, ד"ר הרמנוס פינקהוף, היה רופא, תלמיד חכם ומחבר המילון הרפואי התקני של הולנד עד היום (Pinkhof Geneeskundig woordenboek). אמה, אדלין דה ביר (מורה לפסנתר שתזכה לחיות עד גיל 100 בבאר שבע!), הייתה בתו של סוחר השיש שבנה את בית העם היהודי באמסטל 107–111.'
+      ],
+      who: ['herz', 'wolfSr', 'anna', 'her', 'adeline'],
+      refs: ['wolfSr', 'hippo', 'her']
+    },
+    {
+      id: 'ch2',
+      kicker: 'פרק ב׳ · 1925–1941',
+      title: 'הרופא והביולוגית: דוקטורט על צבעונים ובית בוויטה דה ויתסטראט 13',
+      body: [
+        'איזידור שפנגנטל (יליד 1900, רופא ויו"ר תנועת ההכשרה הדתית-ציונית "דת וארץ") ומריאן פינקהוף (ילידת 1903, ביולוגית מבריקה) התארסו כבר ב-1925.',
+        'ב-15 בינואר 1930 הגנה מריאן באוניברסיטת אמסטרדם על עבודת הדוקטורט שלה בבוטניקה — מחקר חלוצי על "מחלת הקריסה" של צבעונים (Untersuchungen über die Umfallkrankheit der Tulpen). פחות מחודש לאחר מכן, ב-13 בפברואר 1930, הם נישאו באמסטרדם.',
+        'במהלך שנות ה-30 הקימו בית ציוני ודתי תוסס ברחוב Witte de Withstraat 13 huis באמסטרדם. נולדו להם וולף (1931), אדה (1932), נחמיה (1936) ואחיות נוספות. הטרגדיה הראשונה פקדה את הבית ב-1941, כאשר בנם הבכור וולף נפטר בגיל עשר.'
+      ],
+      who: ['iz', 'mi', 'wo', 'ada', 'ne'],
+      refs: ['eng', 'mar', 'phd', 'wo', 'jokos']
+    },
+    {
+      id: 'ch3',
+      kicker: 'פרק ג׳ · ינואר–אוגוסט 1942',
+      title: 'מחאה אמיצה בבורסת היהלומים ושתי חתונות בטלאי צהוב',
+      body: [
+        'כשהטבעת הנאצית התהדקה סביב יהודי הולנד, סירב יצחק לשתף פעולה עם מנגנון הכפייה: בינואר 1942 הוא ורופא נוסף (ד"ר סלקו הרצברגר) קמו ונטשו במחאה את ועדת הבדיקה הרפואית שמינתה יהודים לעבודות כפייה בבורסת היהלומים באמסטרדם. חודש לאחר מכן נאלץ לסגור את מרפאתו.',
+        'בקיץ 1942 תועדו יצחק ומרים בסרט קולנוע ביתי נדיר מאחד מרגעי השמחה האחרונים של המשפחה המורחבת: ב-14 ביוני 1942 נישאו באמסטרדם אליעזר אשר (בנה של קלרה, אחותה של מרים!) ופלורי טל (בתה של גרטה, אחותו של יצחק!). החתן היה אחיין של מרים והכלה הייתה אחיינית של יצחק — כולם עונדים טלאי צהוב.',
+        'חודשיים לאחר מכן (6 באוגוסט 1942) התקיימה חתונה משפחתית נפרדת המפורסמת בתצלומי יד ושם: אסתר פינקהוף (בת אחיה של מרים, מאיר) והנרי אשר. זמן קצר אחר כך החלו הגירושים ההמוניים, והמשפחה נאלצה להתפצל.'
+      ],
+      who: ['iz', 'mi', 'greta', 'clara', 'meijer'],
+      refs: ['film', 'wed2', 'yv']
+    },
+    {
+      id: 'ch4',
+      kicker: 'פרק ד׳ · 1942–1944',
+      title: 'הפיצול, הטרגדיה של אדה והמסתור מתחת לעוגב בבאטנבורג',
+      body: [
+        'ביולי 1942 התפצלה המשפחה למקומות מסתור שונים. אדה בת העשר נמצאה במוסד היהודי Het Apeldoornsche Bosch שבאפלדורן (שבו עבד גם בן-דודה וילי טל — בנה של גרטה ואחיה של פלורי מהפרק הקודם — כמתלמד סיעודי, וסירב לנטוש את מטופליו בפשיטה). בליל 21–22 בינואר 1943 פונו כ-1,080 מטופלים ואנשי צוות ישירות לאושוויץ; אדה נרצחה שם בגיל 10.',
+        'את שאר המשפחה הצילו שני זוגות הולנדים אמיצים שהוכרו ב-1986 כחסידי אומות העולם: הרמן ואנטוניה ואן בובן (מהאג) הסתירו שתי בנות של יצחק ומרים בביתם ואחר כך בבאטנבורג (בעצי משפחה משניים מופיעים השמות רוזה/שושנה, חנה והדסה — קצה-חוט שאנו מסמנים לאימות משפחתי), ואנטוניה ליוותה אישית את נחמיה בן ה-5 למסתור בטוח באמסטרדם עד תום המלחמה.',
+        'את יצחק ומרים הסתירו השמש הנדריקוס ואן דה בובנקאמפ ורעייתו הרמינה בכנסיית סנט ויקטור הישנה בבאטנבורג (חלדרלנד). ביום שהו בכנסייה, בלילה ישנו ב"בית הספר הקטן" (het schooltje) שבצדה הצפוני, ובשעת סכנה נכנסו לתא מסתור מיוחד שנבנה מתחת לעוגב. הם התקשרו עם המצילים שמעבר לרחוב בסימנים מוסכמים עד השחרור בסתיו 1944. בשנת 1984 חזרה מרים לבאטנבורג וחשפה עם הרמינה לוח זיכרון בכנסייה עם פסוק מתהילים שבחרו הילדים.'
+      ],
+      who: ['ada', 'ne', 'rosaChild', 'channa', 'iz', 'mi'],
+      refs: ['yv', 'church', 'ada', 'tr']
+    },
+    {
+      id: 'ch5',
+      kicker: 'פרק ה׳ · 1942–1945',
+      title: 'אחים במחתרת ובמחנות: קבוצת וסטרוויל ומשלוח 222',
+      body: [
+        'המלחמה גבתה מחיר כבד משני הענפים: אביו של יצחק (וולף) נספה במונוביץ ב-1942, ושלושה מאחיו (אסטלה, הוגו ויעקובוס) נרצחו; אביה של מרים (ד"ר הרמנוס פינקהוף) נפטר בווסטרבורק ב-1943 וכל חמשת אחיה הבנים (מאיר, סאלי, יעקב, לאונרד ויוזף) נספו — בעוד שלוש הבנות (קלרה, סופי שעלתה מוקדם ארצה, ומרים) שרדו.',
+        'ובתוך החושך בלטו סיפורי גבורה והישרדות יוצאי דופן: אחיינה של מרים, מנחם פינקהוף (בנו של סאלי, שכתב שירה בברגן-בלזן), היה ממנהיגי המחתרת ההולנדית-יהודית "קבוצת וסטרוויל" לצד רעייתו מרים ווטרמן–פינקהוף (מרים אחרת, שאינה סבתא מרים שתל!), והציל מאות צעירים וילדים.',
+        'ביולי 1944 שוחררה אחותה של מרים, הסופרת קלרה אשר–פינקהוף, ממחנה ברגן-בלזן במסגרת "משלוח 222" (חילופי הטמפלרים לארץ ישראל). גם אמן, אדלין דה ביר, שרדה את המחנות וזכתה לעלות לארץ ולחיות לצד בתה בבאר שבע עד גיל 100.'
+      ],
+      who: ['menachem', 'clara', 'sallie', 'adeline', 'her', 'wolfSr'],
+      refs: ['men', 'cl', 'her', 'pk']
+    },
+    {
+      id: 'ch6',
+      kicker: 'פרק ו׳ · 1948–2006',
+      title: 'באר שבע: "הרופא והמוהל הראשון בנגב מאז אברהם אבינו", מוזיקה וציור',
+      body: [
+        'באפריל 1948 עלה יצחק לארץ, עברת את שמו ל"שתל" ושירת כרופא במלחמת העצמאות. באוקטובר 1948 הצטרפו מרים והילדים, התגוררו כחצי שנה בקיבוץ יבנה, וב-1949 עברו לבאר שבע הצעירה. יצחק היה רופא קופת החולים הראשון והרופא המחוזי הראשון בנגב.',
+        'מרים תמכה בעבודתו הרפואית בתנאים הקשים של שנות ה-50 ובמקביל יצרה לעצמה עולם אמנותי עשיר: היא שרה במקהלה (1951–1985), למדה הלחנה אצל חיים אלכסנדר ופאול בן-חיים וחיברה יצירות מקהלה שיצאו לאור במכון למוזיקה ישראלית. לאחר פטירת יצחק ב-1967 החלה גם לצייר והציגה בישראל ובהולנד. ב-1988 הוענק לה אות "יקירת באר שבע". היא נפטרה ב-27 בנובמבר 2006 בגיל 102.'
+      ],
+      quote: {
+        text: 'כדי להמחיש מחסור זה אספר על פגישתי הראשונה עם ד"ר יצחק שתל, רופא שומר מצוות מהולנד, שהיה הרופא המחוזי של קופת החולים בנגב. כאשר הגענו לשם (שתל טען שהוא הרופא והמוהל הראשון בנגב מאז אברהם אבינו; ואכן, גם את בננו הבכור הוא מל בזמנו).',
+        by: 'פרופ׳ חיים דורון, "הדרך שלי במערכת הבריאות" (זיכרון מבאר שבע, 1952)'
+      },
+      who: ['iz', 'mi', 'adeline', 'ne'],
+      refs: ['beer', 'doron', 'miWiki', 'imi', 'nli', 'refua']
+    }
+  ];
+
+  /* =========================================================================
+     JOURNEY MAP PLACES & ROUTES (Stylized Geo-Schematic SVG: 900x480)
+     ========================================================================= */
+  const mapPlaces = {
+    spangenberg: { name: 'ספנגנברג', region: 'הסה, גרמניה', xy: [470, 145], desc: 'עיירת המוצא של משפחת שפנגנטל. כאן נולדו הרץ לוי שפנגנטל (1821) ובנו וולף (1862).', refs: ['wolfSr', 'hippo'] },
+    munchweiler: { name: 'מינכוויילר', region: 'גרמניה', xy: [435, 225], desc: 'מקום לידתו של סלומון פינקהוף (1783), סבו של ד"ר הרמנוס פינקהוף.', refs: ['her'] },
+    amsterdam: { name: 'אמסטרדם', region: 'הולנד', xy: [220, 118], desc: 'מרכז חיי המשפחה: Witte de Withstraat 13 (בית יצחק ומרים), Amstelkade 173 (בית הרמנוס ואדלין), Plantage Middenlaan 86 (בית וולף ואנה), ומקום המסתור של נחמיה.', refs: ['mar', 'is', 'her', 'yv', 'film'] },
+    oudbeijerland: { name: 'אאוד-ביירלנד / רוטרדם', region: 'הולנד', xy: [152, 178], desc: 'כאן רשם סלומון פינקהוף את שם המשפחה (1811), וברוטרדם הסמוכה נולד ד"ר הרמנוס פינקהוף (1863).', refs: ['her'] },
+    utrecht: { name: 'אוטרכט', region: 'הולנד', xy: [252, 162], desc: 'עיר הולדתן של אדלין דה ביר (1867) ואסטלה פולאק (1847), ולימים עיר מגוריו של מקס שפנגנטל לאחר השואה.', refs: ['her', 'wolfSr'] },
+    apeldoorn: { name: 'אפלדורן', region: 'הולנד', xy: [315, 130], desc: 'המוסד היהודי Het Apeldoornsche Bosch, שממנו יצא המשלוח הישיר לאושוויץ ב-22.1.1943 (אדה שפנגנטל ובן-דודה וילי טל).', refs: ['ada', 'tr'] },
+    batenburg: { name: 'באטנבורג', region: 'חלדרלנד, הולנד', xy: [295, 198], desc: 'כנסיית סנט ויקטור הישנה — מקום המסתור של יצחק ומרים (1943–1944) מתחת לעוגב וב-het schooltje, בסיוע משפחות ואן בובן וואן דה בובנקאמפ.', refs: ['church', 'yv'] },
+    westerbork: { name: 'מחנה וסטרבורק', region: 'צפון הולנד', xy: [358, 72], desc: 'מחנה המעבר שבו נפטר ד"ר הרמנוס פינקהוף (16.7.1943) ודרכו עברו בני משפחה רבים, בהם אדלין וקלרה.', refs: ['her', 'pk'] },
+    bergenbelsen: { name: 'ברגן-בלזן', region: 'גרמניה', xy: [525, 88], desc: 'מכאן יצאו קלרה אשר–פינקהוף ואדלין דה ביר לחילופי ארץ ישראל (1944), ומנחם פינקהוף שוחרר ב-1945. כאן נספה יוזף פינקהוף.', refs: ['cl', 'men', 'jo', 'pk'] },
+    sobibor: { name: 'סוביבור', region: 'פולין הכבושה', xy: [740, 125], desc: 'מחנה ההשמדה שבו נרצחו מאיר ולאונרד פינקהוף ומשפחותיהם (23.7.1943) ויעקובוס שפנגנטל (4.6.1943).', refs: ['her', 'jac'] },
+    auschwitz: { name: 'אושוויץ / מונוביץ', region: 'פולין הכבושה', xy: [675, 185], desc: 'מקום מותם של אדה שפנגנטל (ינואר 1943), וולף שפנגנטל האב (מונוביץ, 1942), אסטלה קאוט והוגו שפנגנטל (גולשאו, 1944).', refs: ['ada', 'wolfSr', 'tr'] },
+    haifa: { name: 'חיפה', region: 'ישראל', xy: [705, 336], desc: 'נמל הכניסה לארץ (משלוח 222, יולי 1944) וביתם של קלרה אשר–פינקהוף ושל מנחם ומרים פינקהוף.', refs: ['cl', 'men'] },
+    yavne: { name: 'קיבוץ יבנה', region: 'ישראל', xy: [652, 386], desc: 'התחנה הראשונה של מרים והילדים עם עלייתם באוקטובר 1948 (כחצי שנה לפני המעבר לבאר שבע).', refs: ['beer'] },
+    beersheva: { name: 'באר שבע', region: 'הנגב, ישראל', xy: [718, 438], desc: 'ביתם של ד"ר יצחק וד"ר מרים שתל מ-1949, מרכז פועלו הרפואי של יצחק (ומרפאת שתל), יצירתה המוזיקלית של מרים, ומקום מנוחתם ופטירת אדלין בגיל 100.', refs: ['beer', 'doron', 'miWiki', 'imi'] }
+  };
+
+  const mapRoutes = {
+    all: { label: 'כל התחנות', stops: [] },
+    iz: { label: 'יצחק שתל', stops: ['amsterdam', 'batenburg', 'beersheva'] },
+    mi: { label: 'מרים שתל', stops: ['amsterdam', 'batenburg', 'yavne', 'beersheva'] },
+    ada: { label: 'אדה שפנגנטל', stops: ['amsterdam', 'apeldoorn', 'auschwitz'] },
+    wolfSr: { label: 'וולף האב', stops: ['spangenberg', 'amsterdam', 'auschwitz'] },
+    her: { label: 'הרמנוס פינקהוף', stops: ['oudbeijerland', 'amsterdam', 'westerbork'] },
+    adeline: { label: 'אדלין דה ביר', stops: ['utrecht', 'amsterdam', 'westerbork', 'bergenbelsen', 'beersheva'] },
+    clara: { label: 'קלרה אשר–פינקהוף', stops: ['amsterdam', 'westerbork', 'bergenbelsen', 'haifa'] },
+    menachem: { label: 'מנחם פינקהוף', stops: ['amsterdam', 'westerbork', 'bergenbelsen', 'haifa'] }
+  };
+
+  /* =========================================================================
+     TIMELINE EVENTS (1783–2006)
+     ========================================================================= */
+  const events = [
+    { year: '1783–1811', title: 'סלומון פינקהוף רושם את שם המשפחה באאוד-ביירלנד', cat: 'roots', status: 'doc', text: 'סלומון פינקהוף (יליד 1783 במינכוויילר, גרמניה) מתיישב באאוד-ביירלנד ורושם רשמית את שם המשפחה Pinkhof ב-31 בדצמבר 1811.', refs: ['her'] },
+    { year: '1862–1887', title: 'וולף שפנגנטל מגיע מספנגנברג ומקים את Spangenthal & Co.', cat: 'roots', status: 'doc', text: 'וולף שפנגנטל (יליד 1862, ספנגנברג) עובר לאמסטרדם ומייסד עם אחיו לוי את בית המסחר הסיטונאי הגדול בעיר לאביזרי רתמות.', refs: ['wolfSr', 'hippo'] },
+    { year: '1891–1893', title: 'נישואי שני זוגות הסבים באמסטרדם', cat: 'roots', status: 'doc', text: 'ד"ר הרמנוס פינקהוף ואדלין דה ביר נישאים ב-6.5.1891; וולף שפנגנטל ואנה לוב נישאים ב-25.10.1893.', refs: ['her', 'wolfSr'] },
+    { year: '1900 / 1903', title: 'לידת יצחק (איזידור) ומרים (מריאן) באמסטרדם', cat: 'roots', status: 'doc', text: 'יצחק נולד ב-2 בדצמבר 1900; מרים נולדה ב-12 בדצמבר 1903.', refs: ['is', 'miWiki'] },
+    { year: '1923', title: 'המהדורה הראשונה של מילון פינקהוף הרפואי', cat: 'roots', status: 'doc', text: 'ד"ר הרמנוס פינקהוף מוציא לאור את Pinkhof Geneeskundig woordenboek — המילון הרפואי התקני של הולנד עד היום. באותה שנה נפטרת אחותו הצעירה של יצחק, רוזה.', refs: ['her', 'wolfSr'] },
+    { year: '1925', title: 'אירוסי מריאן פינקהוף ואיזידור שפנגנטל', cat: 'roots', status: 'doc', text: 'מודעת האירוסין מתפרסמת באמסטרדם.', refs: ['eng'] },
+    { year: 'ינואר–פבר׳ 1930', title: 'דוקטורט על צבעונים וחתונה באמסטרדם', cat: 'roots', status: 'doc', text: 'ב-15 בינואר 1930 מגינה מריאן על הדוקטורט שלה בביולוגיה באוניברסיטת אמסטרדם; ב-13 בפברואר 1930 נישאים יצחק ומרים.', refs: ['phd', 'mar'] },
+    { year: '1941', title: 'פטירת וולף שפנגנטל הבן בגיל 10', cat: 'shoah', status: 'conf', text: 'בנם הבכור של יצחק ומרים נפטר ב-1941. סיבת הפטירה והתאריך המדויק טרם אותרו במרשם האזרחי הפתוח.', refs: ['wo', 'jokos'] },
+    { year: 'ינואר 1942', title: 'מחאת ד"ר יצחק שפנגנטל בבורסת היהלומים', cat: 'shoah', status: 'doc', text: 'יצחק וד"ר סלקו הרצברגר נוטשים במחאה את הוועדה הרפואית שמינתה יהודים לעבודות כפייה. בפברואר נסגרת מרפאתו.', refs: ['yv'] },
+    { year: '14 ביוני 1942', title: 'סרט החתונה של אליעזר אשר ופלורי טל', cat: 'shoah', status: 'doc', text: 'יצחק ומרים מתועדים בסרט החתונה של אחיין מרים (בן קלרה) ואחיינית יצחק (בת גרטה), כולם בטלאי צהוב.', refs: ['film'] },
+    { year: 'יולי 1942', title: 'המשפחה מתפצלת למסתור; אוקטובר — מות וולף האב במונוביץ', cat: 'shoah', status: 'doc', text: 'עם תחילת הגירושים מתפצלת המשפחה. נחמיה בן ה-5 מלווה על ידי אנטוניה ואן בובן למסתור באמסטרדם. ב-1.10.1942 נספה וולף האב במונוביץ.', refs: ['yv', 'wolfSr'] },
+    { year: 'ינואר 1943', title: 'אדה והמשלוח מאפלדורן לאושוויץ', cat: 'shoah', status: 'doc', text: 'פינוי המוסד Het Apeldoornsche Bosch ב-22.1.1943. אדה (בת 10) נרצחת באושוויץ (תאריך רשמי: 25.1.1943).', refs: ['ada', 'tr'] },
+    { year: '1943–1944', title: 'מסתור בכנסיית סנט ויקטור בבאטנבורג', cat: 'shoah', status: 'doc', text: 'יצחק ומרים מסתתרים אצל משפחת ואן דה בובנקאמפ (ביום בכנסייה, בלילה ב-het schooltje, ובעת סכנה מתחת לעוגב) עד השחרור בסתיו 1944.', refs: ['yv', 'church'] },
+    { year: 'יולי 1943', title: 'מות ד"ר הרמנוס פינקהוף בווסטרבורק והירצחם של מאיר ולאונרד', cat: 'shoah', status: 'doc', text: 'הרמנוס נפטר בווסטרבורק ב-16.7.1943; שבוע אחר כך (23.7.1943) נרצחים בניו מאיר ולאונרד ומשפחותיהם בסוביבור.', refs: ['her'] },
+    { year: 'יולי 1944', title: 'משלוח 222: קלרה אשר–פינקהוף עולה ארצה מברגן-בלזן', cat: 'resistance', status: 'doc', text: 'אחותה של מרים משתחררת בעסקת חילופי הטמפלרים ומגיעה לחיפה. גם אחיינה מנחם (קבוצת וסטרוויל) שורד את ברגן-בלזן ב-1945.', refs: ['cl', 'men'] },
+    { year: '1948–1949', title: 'עלייה לישראל, קיבוץ יבנה והשתקעות בבאר שבע', cat: 'israel', status: 'doc', text: 'יצחק עולה באפריל 1948 ומשרת במלחמת העצמאות; מרים והילדים עולים באוקטובר (קיבוץ יבנה). ב-1949 הופך יצחק לרופא קופ"ח הראשון והרופא המחוזי הראשון בבאר שבע.', refs: ['beer', 'doron', 'refua'] },
+    { year: '1956–1968', title: 'הלחנת יצירות מקהלה, מכתבים לפאול בן-חיים ותחילת הציור', cat: 'israel', status: 'doc', text: 'מרים מלחינה יצירות למקהלה (IMI) ומתכתבת עם פאול בן-חיים (1963, שמור בספרייה הלאומית). ב-1968 מתחילה לצייר.', refs: ['miWiki', 'imi', 'nli'] },
+    { year: 'אוג׳/ספט׳ 1967', title: 'פטירת יצחק שתל ופטירת אדלין דה ביר (בגיל 100) בבאר שבע', cat: 'israel', status: 'conf', text: 'אדלין נפטרת ב-20.9.1967 בגיל 100. לגבי יצחק קיימת סתירה בין 20.9.1967 (ט"ו באלול) ל-21.8.1967 (ט"ו באב) — חודש עברי אחד הפרש.', refs: ['is', 'wb', 'her'] },
+    { year: '1984–1988', title: 'לוח הזיכרון בבאטנבורג, חסידי אומות העולם ויקירת באר שבע', cat: 'israel', status: 'doc', text: 'מרים חושפת את לוח הזיכרון בכנסייה (1984), יד ושם מכיר במצילים (1986), ובאר שבע מעניקה למרים אות יקירת העיר (1988).', refs: ['church', 'yv', 'beer'] },
+    { year: '27 בנוב׳ 2006', title: 'פטירת ד"ר מרים שתל בגיל 102', cat: 'israel', status: 'doc', text: 'נפטרה בבאר שבע ונטמנה בבית העלמין הישן בעיר.', refs: ['miWiki'] }
+  ];
+
+  /* =========================================================================
+     OPEN MYSTERIES & FAMILY QUESTIONS (from RESEARCH_LOG.md)
+     ========================================================================= */
+  const mysteries = [
+    {
+      cls: 'conflict',
+      badge: 'סתירה פתוחה',
+      bCls: 'b-conf',
+      title: 'תאריך פטירת יצחק שתל (20.9.1967 מול 21.8.1967) — התגלית הלוחית!',
+      text: 'Joods Monument ו-Geni מציינים 20 בספטמבר 1967 (ט"ו באלול תשכ"ז), בעוד אוסף וסטרבורק מציין 21 באוגוסט 1967 (ט"ו באב תשכ"ז) — בדיוק חודש עברי אחד הפרש! בנוסף: (1) אדלין דה ביר (חמותו) נפטרה גם היא בבאר שבע ב-20.9.1967; (2) במאגר וסטרבורק מצאנו שגיאת ייבוא תאריכים גם אצל מרים. בדיקה קצרה בחברה קדישא באר שבע (08-6204000) או צילום המצבה יסגרו זאת סופית.'
+    },
+    {
+      cls: '',
+      badge: 'קצה-חוט לאימות',
+      bCls: 'b-lead',
+      title: 'שמות כל הילדים של יצחק ומרים (5 / 6 / 7)',
+      text: 'ויקיפדיה מציינת שבעה ילדים; תיק יד ושם מזכיר חמישה ביולי 1942 (כולל שתי בנות שלא ננקבו בשמן). במאגרים משניים (Geni ו-lima-city.de) מצאנו לצד וולף, אדה ונחמיה את השמות רוזה/שושנה (1935), חנה (1939) והדסה. אנו מסמנים אותם בבירור כ"קצה-חוט משני" עד לאימות המשפחה או כרטיס המשפחה (gezinskaart) מארכיון אמסטרדם.'
+    },
+    {
+      cls: 'resolved',
+      badge: 'תוקן במחקר',
+      bCls: 'b-doc',
+      title: 'תיקון קישור שגוי מהגרסה הקודמת (Christian Courier)',
+      text: 'בגרסה הקודמת של האתר קושר מאמר מ-christiancourier.ca ("From fugitive to healer") לצילום בבאטנבורג. בדיקה מדוקדקת גילתה שהמאמר נכתב על ידי Ineke Neutel על בריחת משפחתה מניימכן ב-1944 ואינו מזכיר כלל את שפנגנטל או באטנבורג — ולכן הוסר מהאתר.'
+    },
+    {
+      cls: '',
+      badge: 'פער מחקר',
+      bCls: 'b-lead',
+      title: 'וולף שפנגנטל הצעיר (1931–1941), רחוב יצחק שתל ופסוק התהילים',
+      text: 'שלוש תעלומות קטנות שמחכות לבדיקה ארכיונית/מקומית: (1) סיבת פטירתו של וולף הצעיר ב-1941 (תעודת פטירה מ-1941 בארכיון אמסטרדם פתוחה לציבור); (2) האם "רחוב יצחק שתל" בשכונת רמות בבאר שבע נקרא על שם ד"ר יצחק שתל או העיתונאי יצחק שתיל; (3) מהו פסוק התהילים המדויק שנחקק על לוח הזיכרון בבאטנבורג (1984).'
+    }
+  ];
+
+  const familyQuestions = [
+    'האם שמות הבנות שמצאנו בעצים המשניים — רוזה/שושנה, חנה והדסה (לצד וולף, אדה ונחמיה) — מדויקים? מה הסיפור של כל אחד ואחת מהם?',
+    'האם אכן סבא יצחק וסבתא-רבתא אדלין נפטרו באותו חודש/יום (ספטמבר 1967), או שיצחק נפטר חודש קודם (אוגוסט 1967)?',
+    'האם מישהו במשפחה זוכר איזה פסוק מתהילים בחרו הילדים ללוח הזיכרון בבאטנבורג (1984), או מחזיק בתצלומים/מכתבים/הקלטות של מרים?'
+  ];
+
+  /* =========================================================================
+     APP STATE & HELPERS
+     ========================================================================= */
+  const STORAGE_KEY = 'shatal_pinkhof_family_notes_v1';
+  const stage = document.querySelector('#stage');
+  const ins = document.querySelector('#inspector');
+  const queryInput = document.querySelector('#query');
+  const tabsBar = document.querySelector('#tabs');
+
+  let active = 'story';
+  let zoom = 1;
+  let selectedId = '';
+  let treeBranch = 'all';
+  let mapRoute = 'all';
+  let tlCat = 'all';
+  let docType = 'all';
+
+  const tabDefs = {
+    story: '📖 סיפור המשפחה',
+    tree: '🌳 עץ משפחה',
+    map: '🗺️ מפת המסע',
+    time: '⏳ ציר זמן',
+    docs: '📚 מקורות ותעלומות',
+    notes: '📌 הערות מהמשפחה'
+  };
+
+  const el = (tag, text, cls) => {
+    const a = document.createElement(tag);
+    if (text !== null && text !== undefined) a.textContent = text;
+    if (cls) a.className = cls;
+    return a;
+  };
+
+  const btn = (text, action, cls) => {
+    const a = el('button', text, cls);
+    a.type = 'button';
+    a.onclick = action;
+    return a;
+  };
+
+  function statusBadge(st) {
+    if (st === 'doc') return el('span', 'מתועד', 'badge b-doc');
+    if (st === 'lead') return el('span', 'קצה-חוט משני · לאימות', 'badge b-lead');
+    return el('span', 'סתירה / פתוח', 'badge b-conf');
+  }
+
+  function loadNotes() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+  function saveNotes(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    updateNotesBadge();
+  }
+  function updateNotesBadge() {
+    const n = loadNotes().length;
+    document.querySelector('#notesCount').textContent = String(n);
+  }
+
+  function pinNoteFor(targetLabel) {
+    active = 'notes';
+    queryInput.value = '';
+    ins.hidden = true;
+    render();
+    const targetInput = document.querySelector('#noteTarget');
+    if (targetInput) {
+      targetInput.value = targetLabel;
+      document.querySelector('#noteBody')?.focus();
+    }
+  }
+
+  function sourceListEl(ids) {
+    const u = el('ul');
+    for (const id of (ids || [])) {
+      const d = docs[id];
+      if (!d) continue;
+      const li = el('li');
+      if (d.url) {
+        const a = el('a', d.title);
+        a.href = d.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        li.append(a, el('span', ` — ${d.meta}`, 'meta'));
+      } else {
+        li.append(el('strong', d.title), el('span', ` — ${d.meta}`, 'meta'));
+      }
+      u.append(li);
+    }
+    return u;
+  }
+
+  function showInspector({ title, subtitle, status, text, refs, noteTarget }) {
+    ins.hidden = false;
+    const nodes = [
+      btn('סגור ✕', () => {
+        ins.hidden = true;
+        selectedId = '';
+        document.querySelectorAll('.node').forEach(n => n.setAttribute('aria-pressed', 'false'));
+      }, 'close'),
+      el('div', 'כרטיס מחקר ומקורות', 'kicker'),
+      el('h2', title)
+    ];
+    if (subtitle) nodes.push(el('div', subtitle, 'meta'));
+    if (status) {
+      const wrap = el('div');
+      wrap.style.margin = '6px 0 10px';
+      wrap.append(statusBadge(status));
+      nodes.push(wrap);
+    }
+    nodes.push(el('p', text));
+    if (refs && refs.length) {
+      nodes.push(el('h3', 'מקורות לעיון'), sourceListEl(refs));
+    }
+    const pinBtn = btn('📌 הוסף הערה או תיקון משפחתי על פריט זה', () => pinNoteFor(noteTarget || title), 'pill-btn');
+    pinBtn.style.marginTop = '14px';
+    nodes.push(pinBtn);
+    ins.replaceChildren(...nodes);
+    if (matchMedia('(max-width:820px)').matches) ins.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function openPerson(id) {
+    const p = people[id];
+    if (!p) return;
+    selectedId = id;
+    document.querySelectorAll('.node').forEach(n => n.setAttribute('aria-pressed', String(n.dataset.id === id)));
+    showInspector({
+      title: p.name,
+      subtitle: `${p.latin} · ${p.dates} · ${p.rel}`,
+      status: p.status,
+      text: p.bio,
+      refs: p.refs,
+      noteTarget: `אדם: ${p.name} (${p.dates})`
+    });
+  }
+
+  function makeIntro(kicker, title, sub) {
+    const box = el('div', null, 'intro');
+    box.append(el('div', kicker, 'kicker'), el('h1', title), el('p', sub));
+    stage.append(box);
+  }
+
+  /* =========================================================================
+     VIEW 1: STORYBOOK
+     ========================================================================= */
+  function renderStory() {
+    makeIntro(
+      'ארכיון חי · משפחת שתל–פינקהוף',
+      'שני ענפים, מאתיים שנות מסע',
+      'סיפור המשפחה כתוב בשפה ברורה גם למי שפוגש את העץ בפעם הראשונה — מספנגנברג ומאוד-ביירלנד אל אמסטרדם, המסתור בבאטנבורג, המחתרת ההולנדית והחיים החדשים בבאר שבע.'
+    );
+
+    const hero = el('div', null, 'hero-grid');
+    const quick = [
+      [`🌳 4 דורות · ${Object.keys(people).length} דמויות`, 'חקור את עץ המשפחה המלא של שפנגנטל–לוב ופינקהוף–דה ביר.', () => { active = 'tree'; render(); }],
+      [`🗺️ ${Object.keys(mapPlaces).length} תחנות ב-4 ארצות`, 'עקוב אחרי מסלול חייהם של יצחק, מרים, אדה, קלרה ומנחם על המפה.', () => { active = 'map'; render(); }],
+      [`📚 ${Object.keys(docs).length} מקורות ו-${mysteries.length} תעלומות`, 'עיין במסמכים הארכיוניים, ביומן המחקר וב-3 השאלות למשפחה.', () => { active = 'docs'; render(); }]
+    ];
+    for (const [t, s, fn] of quick) {
+      const c = btn(null, fn, 'stat-card');
+      c.append(el('strong', t), el('span', s));
+      hero.append(c);
+    }
+    stage.append(hero);
+
+    for (const ch of chapters) {
+      const art = el('article', null, 'chapter');
+      art.append(el('div', ch.kicker, 'kicker'), el('h2', ch.title));
+      for (const para of ch.body) art.append(el('p', para));
+      if (ch.quote) {
+        const bq = el('blockquote', null, 'quote');
+        bq.append(el('div', `"${ch.quote.text}"`), el('footer', `— ${ch.quote.by}`));
+        art.append(bq);
+      }
+      const whoRow = el('div', null, 'chip-row');
+      whoRow.append(el('span', 'מי מופיע בפרק:', 'chip-label'));
+      for (const pid of ch.who) {
+        const p = people[pid];
+        if (!p) continue;
+        whoRow.append(btn(p.name, () => openPerson(pid), 'chip'));
+      }
+      whoRow.append(btn('📌 הערה לפרק', () => pinNoteFor(`פרק: ${ch.title}`), 'chip no-print'));
+      art.append(whoRow);
+
+      const srcWrap = el('div', null, 'meta');
+      srcWrap.style.marginTop = '10px';
+      srcWrap.append(el('strong', 'מקורות לפרק: '));
+      ch.refs.forEach((rid, idx) => {
+        const d = docs[rid];
+        if (!d) return;
+        const b = btn(d.title, () => showInspector({ title: d.title, subtitle: d.meta, text: d.note, refs: [rid] }), 'chip');
+        b.style.marginInlineEnd = '4px';
+        srcWrap.append(b);
+      });
+      art.append(srcWrap);
+      stage.append(art);
+    }
+  }
+
+  /* =========================================================================
+     VIEW 2: MULTI-GENERATION INTERACTIVE FAMILY TREE
+     ========================================================================= */
+  function renderTree() {
+    makeIntro(
+      'עץ משפחה רב-דורי',
+      'שפנגנטל–לוב ופינקהוף–דה ביר',
+      'לחץ על כל דמות כדי לראות את הסיפור, הקרבה ליצחק ומרים והמקורות הארכיוניים. מסגרת מקווקוות מציינת קצה-חוט משני שדורש אימות משפחתי.'
+    );
+
+    const tools = el('div', null, 'toolbar');
+    const branches = [
+      ['all', 'כל העץ'],
+      ['spangenthal', 'ענף שפנגנטל–לוב'],
+      ['pinkhof', 'ענף פינקהוף–דה ביר'],
+      ['core', 'בית יצחק ומרים']
+    ];
+    for (const [bId, lbl] of branches) {
+      const b = btn(lbl, () => { treeBranch = bId; render(); }, 'pill-btn');
+      if (treeBranch === bId) b.classList.add('active');
+      tools.append(b);
+    }
+
+    const canvas = el('div', null, 'tree-canvas');
+    const wrap = el('div', null, 'tree-wrap');
+    const board = el('div', null, 'tree-board');
+
+    board.innerHTML = `
+      <svg viewBox="0 0 1220 620" aria-hidden="true">
+        <g fill="none" stroke="#8b9a84" stroke-width="2">
+          <!-- Gen 1 couples to Gen 2 -->
+          <path d="M100 68 H262 M181 68 V200"/>
+          <path d="M435 68 V200"/>
+          <path d="M770 68 V200"/>
+          <path d="M1035 68 V200"/>
+          <!-- Gen 2 couples to Gen 3 -->
+          <path d="M181 200 H435 M308 200 V268 H110 V340 M308 268 H330 V340"/>
+          <path d="M770 200 H1035 M902 200 V268 H670 V340 M902 268 H1090 V340 M890 268 V340"/>
+          <!-- Yitzhak & Miriam to Gen 4 children -->
+          <path d="M330 340 H670 M500 340 V425 H140 V505 M500 425 H860 V505 M320 425 V505 M500 425 V505 M680 425 V505"/>
+          <!-- Sallie to Menachem -->
+          <path d="M1090 340 V505" stroke-dasharray="5 4"/>
+        </g>
+      </svg>
+      <div class="gen-label" style="top:14px">דור א׳ · שורשים (המאה ה-19)</div>
+      <div class="gen-label" style="top:145px">דור ב׳ · הורי יצחק ומרים</div>
+      <div class="gen-label" style="top:284px">דור ג׳ · יצחק, מרים ואחים</div>
+      <div class="gen-label" style="top:448px">דור ד׳ · הילדים ואחיינים</div>
+    `;
+
+    for (const [id, p] of Object.entries(people)) {
+      if (!p.pos) continue;
+      const b = btn(p.name, () => openPerson(id), 'node');
+      b.dataset.id = id;
+      b.setAttribute('aria-pressed', String(selectedId === id));
+      if (p.status === 'lead') b.classList.add('status-lead');
+      if (p.status === 'conf') b.classList.add('status-conf');
+      if (treeBranch !== 'all' && p.branch !== treeBranch && p.branch !== 'core') b.classList.add('dimmed');
+      b.style.left = p.pos[0] + 'px';
+      b.style.top = p.pos[1] + 'px';
+      b.append(el('small', p.dates));
+      board.append(b);
+    }
+
+    const applyZoom = () => {
+      board.style.transform = `scale(${zoom})`;
+      wrap.style.width = 1220 * zoom + 'px';
+      wrap.style.height = 620 * zoom + 'px';
+    };
+
+    for (const [lbl, d] of [['הגדל +', 0.15], ['הקטן −', -0.15], ['התאם למסך', 0]]) {
+      tools.append(btn(lbl, () => {
+        zoom = d ? Math.min(1.35, Math.max(0.45, zoom + d)) : Math.max(0.45, Math.min(1, (canvas.clientWidth - 8) / 1220));
+        applyZoom();
+        if (!d) canvas.scrollLeft = 0;
+      }, 'pill-btn'));
+    }
+
+    wrap.append(board);
+    canvas.append(wrap);
+    stage.append(tools, canvas);
+
+    if (zoom === 1 && canvas.clientWidth && canvas.clientWidth < 1220) {
+      zoom = Math.max(0.45, Math.min(1, (canvas.clientWidth - 8) / 1220));
+    }
+    applyZoom();
+
+    // Additional Siblings Directories (all 6 Spangenthal siblings & all 7 Pinkhof siblings!)
+    const sibGrid = el('div', null, 'siblings-grid');
+    const groups = [
+      ['כל 6 אחיו של יצחק (ענף שפנגנטל)', ['greta', 'max', 'estella', 'rosaSib', 'hugo', 'jacobus']],
+      ['כל 7 אחיה של מרים (ענף פינקהוף)', ['meijer', 'sallie', 'jacobP', 'clara', 'leonard', 'sophie', 'jozef']]
+    ];
+    for (const [title, ids] of groups) {
+      const box = el('div', null, 'branch-box');
+      box.append(el('h3', title));
+      const list = el('div', null, 'mini-list');
+      for (const id of ids) {
+        const p = people[id];
+        const b = btn(null, () => openPerson(id), 'mini-person');
+        b.append(el('strong', p.name), el('small', p.dates));
+        list.append(b);
+      }
+      box.append(list);
+      sibGrid.append(box);
+    }
+    stage.append(sibGrid);
+  }
+
+  /* =========================================================================
+     VIEW 3: INTERACTIVE JOURNEY MAP
+     ========================================================================= */
+  function renderMap() {
+    makeIntro(
+      'מפת המסע המשפחתי',
+      'מגרמניה והולנד אל ארץ ישראל ובאר שבע',
+      'בחר אדם כדי לעקוב אחרי מסלול חייו בין התחנות, או לחץ על כל נקודה במפה כדי לפתוח את הסיפור והמקורות שלה.'
+    );
+
+    const tools = el('div', null, 'toolbar');
+    tools.append(el('span', 'עקוב אחרי מסלול:', 'chip-label'));
+    for (const [rk, rv] of Object.entries(mapRoutes)) {
+      const b = btn(rv.label, () => { mapRoute = rk; render(); }, 'pill-btn');
+      if (mapRoute === rk) b.classList.add('active');
+      tools.append(b);
+    }
+    stage.append(tools);
+
+    const shell = el('div', null, 'map-shell');
+    const stops = mapRoutes[mapRoute].stops || [];
+    let routeSvg = '';
+    if (stops.length > 1) {
+      const pts = stops.map(k => mapPlaces[k].xy.join(',')).join(' L ');
+      routeSvg = `<path class="route-path" d="M ${pts}" />`;
+    }
+
+    const pinsSvg = Object.entries(mapPlaces).map(([id, pl]) => {
+      const idx = stops.indexOf(id);
+      const activePin = stops.length === 0 || idx !== -1;
+      const fill = idx !== -1 ? '#9e542a' : (activePin ? '#1f513d' : '#a8b3a8');
+      const r = idx !== -1 ? 8 : 6;
+      const num = idx !== -1 ? `<text x="${pl.xy[0]}" y="${pl.xy[1] + 3.5}" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${idx + 1}</text>` : '';
+      return `
+        <g class="map-pin" data-place="${id}" tabindex="0" role="button" aria-label="${pl.name}">
+          <circle cx="${pl.xy[0]}" cy="${pl.xy[1]}" r="${r}" fill="${fill}" stroke="#fffdf7" stroke-width="2"/>
+          ${num}
+          <text x="${pl.xy[0]}" y="${pl.xy[1] - 11}" text-anchor="middle" fill="${activePin ? '#222b25' : '#8d968e'}" font-size="11.5" font-weight="700">${pl.name}</text>
+        </g>
+      `;
+    }).join('');
+
+    shell.innerHTML = `
+      <svg class="map-svg" viewBox="0 0 900 480" role="img" aria-label="מפה סכמטית של מסע המשפחה באירופה ובישראל">
+        <!-- Stylized geographic regions -->
+        <rect x="115" y="42" width="275" height="190" rx="18" fill="#dfe8df" stroke="#b9c7b8" stroke-dasharray="4 4"/>
+        <text x="132" y="65" fill="#4f6354" font-size="13" font-weight="700">הולנד</text>
+        <rect x="405" y="55" width="185" height="200" rx="18" fill="#e9e6d8" stroke="#c9c3b0" stroke-dasharray="4 4"/>
+        <text x="422" y="78" fill="#6a6350" font-size="13" font-weight="700">גרמניה</text>
+        <rect x="612" y="88" width="185" height="132" rx="18" fill="#efe2df" stroke="#d5b8b2" stroke-dasharray="4 4"/>
+        <text x="628" y="110" fill="#7c4740" font-size="13" font-weight="700">פולין הכבושה</text>
+        <path d="M 110 282 Q 460 250 820 295" fill="none" stroke="#9db6be" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="450" y="274" text-anchor="middle" fill="#5e7f89" font-size="12">הים התיכון · העלייה לארץ ישראל (1944 / 1948)</text>
+        <rect x="595" y="308" width="195" height="152" rx="18" fill="#f3ebd3" stroke="#d2c39d" stroke-dasharray="4 4"/>
+        <text x="615" y="330" fill="#7c622b" font-size="13" font-weight="700">ישראל</text>
+        ${routeSvg}
+        ${pinsSvg}
+      </svg>
+    `;
+
+    shell.querySelectorAll('.map-pin').forEach(g => {
+      const open = () => {
+        const pl = mapPlaces[g.dataset.place];
+        showInspector({
+          title: pl.name,
+          subtitle: pl.region,
+          status: 'doc',
+          text: pl.desc,
+          refs: pl.refs,
+          noteTarget: `מקום: ${pl.name}`
+        });
+      };
+      g.addEventListener('click', open);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+
+    stage.append(shell);
+
+    const cards = el('div', null, 'place-cards');
+    const listIds = stops.length ? stops : Object.keys(mapPlaces);
+    for (const id of listIds) {
+      const pl = mapPlaces[id];
+      const b = btn(null, () => showInspector({ title: pl.name, subtitle: pl.region, status: 'doc', text: pl.desc, refs: pl.refs, noteTarget: `מקום: ${pl.name}` }), 'place-card');
+      b.append(el('strong', pl.name), el('small', pl.region));
+      cards.append(b);
+    }
+    stage.append(cards);
+  }
+
+  /* =========================================================================
+     VIEW 4: TIMELINE
+     ========================================================================= */
+  function renderTimeline() {
+    makeIntro('ציר הזמן · 1783–2006', 'מאתיים שנות היסטוריה משפחתית', 'סנן לפי תקופה או פתח כל אירוע לקריאת המקורות.');
+
+    const tools = el('div', null, 'toolbar');
+    const cats = [
+      ['all', 'הכול'],
+      ['roots', 'שורשים ואמסטרדם'],
+      ['shoah', 'שואה ומסתור'],
+      ['resistance', 'מחתרת והצלה'],
+      ['israel', 'עלייה ובאר שבע']
+    ];
+    for (const [ck, lbl] of cats) {
+      const b = btn(lbl, () => { tlCat = ck; render(); }, 'pill-btn');
+      if (tlCat === ck) b.classList.add('active');
+      tools.append(b);
+    }
+    stage.append(tools);
+
+    const ul = el('ul', null, 'timeline-list');
+    for (const ev of events.filter(e => tlCat === 'all' || e.cat === tlCat)) {
+      const li = el('li');
+      const b = btn(null, () => showInspector({
+        title: ev.title,
+        subtitle: ev.year,
+        status: ev.status,
+        text: ev.text,
+        refs: ev.refs,
+        noteTarget: `אירוע (${ev.year}): ${ev.title}`
+      }), 'tl-btn');
+      b.append(el('span', ev.year, 'tl-date'), el('span', ev.title), statusBadge(ev.status));
+      li.append(b);
+      ul.append(li);
+    }
+    stage.append(ul);
+  }
+
+  /* =========================================================================
+     VIEW 5: SOURCES, MYSTERIES & RESEARCH LAB
+     ========================================================================= */
+  function renderDocs() {
+    makeIntro(
+      'מעבדת המחקר והארכיון',
+      'מקורות מאומתים, תעלומות פתוחות ושקיפות מחקרית',
+      'כל עובדה באטלס מקושרת למקור. כאן מופיעות גם הסתירות הפתוחות, תיקונים שביצענו, ו-3 שאלות למשפחה.'
+    );
+
+    const hMys = el('h2', 'תעלומות פתוחות, סתירות ותיקוני מחקר');
+    stage.append(hMys);
+    for (const m of mysteries) {
+      const box = el('div', null, `mystery-box ${m.cls}`);
+      const head = el('div');
+      head.style.marginBottom = '6px';
+      head.append(el('span', m.badge, `badge ${m.bCls}`));
+      box.append(head, el('h3', m.title), el('p', m.text));
+      stage.append(box);
+    }
+
+    const qBox = el('div', null, 'mystery-box resolved');
+    qBox.append(el('h3', '🎙️ 3 שאלות נהדרות לשאול את המשפחה (להקלטה או שיחה)'));
+    const ol = el('ol');
+    for (const q of familyQuestions) ol.append(el('li', q));
+    qBox.append(ol, btn('📌 ענה על אחת השאלות במגירת ההערות', () => pinNoteFor('תשובה לשאלות המשפחה'), 'pill-btn'));
+    stage.append(qBox);
+
+    const hSrc = el('h2', 'אינדקס המקורות המלא');
+    hSrc.style.marginTop = '26px';
+    stage.append(hSrc);
+
+    const tools = el('div', null, 'toolbar');
+    const types = [
+      ['all', 'כל המקורות'],
+      ['archive', 'ארכיונים'],
+      ['memorial', 'מאגרי הנצחה'],
+      ['article', 'מאמרים ומחקרים'],
+      ['municipal', 'מקורות עירוניים'],
+      ['secondary', 'אנציקלופדיות']
+    ];
+    for (const [tk, lbl] of types) {
+      const b = btn(lbl, () => { docType = tk; render(); }, 'pill-btn');
+      if (docType === tk) b.classList.add('active');
+      tools.append(b);
+    }
+    stage.append(tools);
+
+    const grid = el('div', null, 'doc-grid');
+    for (const ch of chapters) {
+      if (`${ch.title} ${ch.body.join(' ')}`.toLowerCase().includes(q)) {
+        add('פרק', ch.title, () => { active = 'story'; queryInput.value = ''; render(); });
+      }
+    }
+    for (const m of mysteries) {
+      if (`${m.title} ${m.text}`.toLowerCase().includes(q)) {
+        add('תעלומה', m.title, () => showInspector({ title: m.title, subtitle: m.badge, text: m.text }));
+      }
+    }
+    for (const [id, d] of Object.entries(docs)) {
+      if (docType !== 'all' && d.type !== docType) continue;
+      const b = btn(null, () => showInspector({ title: d.title, subtitle: d.meta, text: d.note, refs: [id] }), 'doc-card');
+      b.append(el('small', d.meta), el('strong', d.title), el('span', d.url ? 'פתיחת מקור ופרטים ←' : 'פרטי אזכור ארכיוני ←'));
+      grid.append(b);
+    }
+    stage.append(grid);
+  }
+
+  /* =========================================================================
+     VIEW 6: FAMILY NOTES & CORRECTIONS DRAWER (Altryne-inspired!)
+     ========================================================================= */
+  function renderNotes() {
+    makeIntro(
+      'שיתוף פעולה משפחתי',
+      'הערות, זיכרונות ותיקונים מהמשפחה',
+      'ראית טעות בתאריך, מכיר/ה שם של קרוב, או זוכר/ת סיפור מבית סבא וסבתא? כתוב/י כאן. ההערות נשמרות בדפדפן ובסיום אפשר להעתיק את כולן בלחיצה אחת ולשלוח לטל בוואטסאפ או במייל!'
+    );
+
+    const form = el('form', null, 'notes-form');
+    const lblName = el('label', 'מי כותב/ת?'); lblName.htmlFor = 'noteAuthor';
+    const inpName = el('input'); inpName.id = 'noteAuthor'; inpName.placeholder = 'השם שלך (למשל: אבא / דודה / טל)';
+    const lblTarget = el('label', 'נושא / אדם / פרק:'); lblTarget.htmlFor = 'noteTarget';
+    const inpTarget = el('input'); inpTarget.id = 'noteTarget'; inpTarget.placeholder = 'על מי או על מה ההערה? (למשל: אדה שפנגנטל / פסוק התהילים)';
+    const lblBody = el('label', 'הערה, זיכרון או תיקון:'); lblBody.htmlFor = 'noteBody';
+    const inpBody = el('textarea'); inpBody.id = 'noteBody'; inpBody.rows = 4; inpBody.required = true; inpBody.placeholder = 'כתוב/י כאן את הזיכרון, התיקון או התשובה...';
+    const errMsg = el('div', '', 'meta'); errMsg.style.color = 'var(--red)';
+    const submitBtn = el('button', '💾 שמור הערה ברשימה', 'pill-btn active');
+    submitBtn.type = 'submit';
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const body = inpBody.value.trim();
+      if (!body) { errMsg.textContent = 'אנא כתוב/י תוכן להערה לפני השמירה.'; inpBody.focus(); return; }
+      const arr = loadNotes();
+      arr.unshift({
+        author: inpName.value.trim() || 'בן/בת משפחה',
+        target: inpTarget.value.trim() || 'כללי',
+        body,
+        at: new Date().toLocaleDateString('he-IL')
+      });
+      saveNotes(arr);
+      render();
+    });
+    form.append(lblName, inpName, lblTarget, inpTarget, lblBody, inpBody, errMsg, submitBtn);
+    stage.append(form);
+
+    const notes = loadNotes();
+    const bar = el('div', null, 'toolbar');
+    const copyBtn = btn(`📋 העתק את כל ${notes.length} ההערות לשליחה לטל`, async () => {
+      if (!notes.length) return;
+      const text = 'הערות ותיקונים לאטלס משפחת שתל–פינקהוף:\n\n' + notes.map((n, i) =>
+        `${i + 1}. [${n.target}] (מאת: ${n.author}, ${n.at})\n${n.body}`
+      ).join('\n\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = '✅ הועתק! אפשר להדביק בוואטסאפ או במייל';
+      } catch {
+        prompt('העתק את הטקסט הבא:', text);
+      }
+    }, 'pill-btn active');
+    bar.append(copyBtn);
+    if (notes.length) {
+      bar.append(btn('🗑️ נקה רשימה', () => { if (confirm('למחוק את כל ההערות המקומיות?')) { saveNotes([]); render(); } }, 'pill-btn'));
+    }
+    stage.append(bar);
+
+    if (!notes.length) {
+      stage.append(el('p', 'עדיין אין הערות שמורות. אפשר גם ללחוץ על "📌 הוסף הערה" מתוך כל כרטיס אדם או פרק בסיפור.', 'meta'));
+    } else {
+      for (const n of notes) {
+        const box = el('div', null, 'note-item');
+        box.append(el('div', `${n.target} · מאת ${n.author} (${n.at})`, 'kicker'), el('p', n.body));
+        stage.append(box);
+      }
+    }
+  }
+
+  /* =========================================================================
+     GLOBAL SEARCH & NAVIGATION
+     ========================================================================= */
+  function renderSearch(q) {
+    makeIntro('חיפוש באטלס', `תוצאות עבור "${queryInput.value.trim()}"`, 'חיפוש בכל האנשים, המקומות, האירועים והמקורות.');
+    const ul = el('ul', null, 'timeline-list');
+    const add = (tag, title, fn) => {
+      const li = el('li');
+      const b = btn(null, fn, 'tl-btn');
+      b.append(el('span', tag, 'tl-date'), el('span', title), el('span', 'פתח ←', 'meta'));
+      li.append(b);
+      ul.append(li);
+    };
+
+    for (const [id, p] of Object.entries(people)) {
+      if (`${p.name} ${p.latin} ${p.dates} ${p.rel} ${p.bio}`.toLowerCase().includes(q)) {
+        add('אדם', `${p.name} (${p.dates})`, () => openPerson(id));
+      }
+    }
+    for (const [id, pl] of Object.entries(mapPlaces)) {
+      if (`${pl.name} ${pl.region} ${pl.desc}`.toLowerCase().includes(q)) {
+        add('מקום', `${pl.name} · ${pl.region}`, () => showInspector({ title: pl.name, subtitle: pl.region, text: pl.desc, refs: pl.refs }));
+      }
+    }
+    for (const ev of events) {
+      if (`${ev.year} ${ev.title} ${ev.text}`.toLowerCase().includes(q)) {
+        add('אירוע', `${ev.year} — ${ev.title}`, () => showInspector({ title: ev.title, subtitle: ev.year, status: ev.status, text: ev.text, refs: ev.refs }));
+      }
+    }
+    for (const ch of chapters) {
+      if (`${ch.title} ${ch.body.join(' ')}`.toLowerCase().includes(q)) {
+        add('פרק', ch.title, () => { active = 'story'; queryInput.value = ''; render(); });
+      }
+    }
+    for (const m of mysteries) {
+      if (`${m.title} ${m.text}`.toLowerCase().includes(q)) {
+        add('תעלומה', m.title, () => showInspector({ title: m.title, subtitle: m.badge, text: m.text }));
+      }
+    }
+    for (const [id, d] of Object.entries(docs)) {
+      if (`${d.title} ${d.meta} ${d.note}`.toLowerCase().includes(q)) {
+        add('מקור', d.title, () => showInspector({ title: d.title, subtitle: d.meta, text: d.note, refs: [id] }));
+      }
+    }
+    stage.append(ul.childElementCount ? ul : el('p', 'לא נמצאו התאמות. נסה שם אחר (בעברית או באותיות לטיניות).', 'intro'));
+  }
+
+  function renderNav() {
+    tabsBar.setAttribute('role', 'tablist');
+    tabsBar.replaceChildren(...Object.entries(tabDefs).map(([id, label]) => {
+      const b = btn(label, () => {
+        active = id;
+        queryInput.value = '';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(active === id));
+      return b;
+    }));
+  }
+
+  function render() {
+    renderNav();
+    stage.replaceChildren();
+    const q = queryInput.value.trim().toLowerCase();
+    if (q) { renderSearch(q); return; }
+    if (active === 'story') renderStory();
+    else if (active === 'tree') renderTree();
+    else if (active === 'map') renderMap();
+    else if (active === 'time') renderTimeline();
+    else if (active === 'docs') renderDocs();
+    else if (active === 'notes') renderNotes();
+  }
+
+  /* =========================================================================
+     HEADER CONTROLS & INIT
+     ========================================================================= */
+  queryInput.addEventListener('input', () => { render(); });
+
+  const btnLarge = document.querySelector('#btnLarge');
+  btnLarge.addEventListener('click', () => {
+    const on = document.documentElement.classList.toggle('large-text');
+    btnLarge.setAttribute('aria-pressed', String(on));
+  });
+
+  document.querySelector('#btnPrint').addEventListener('click', () => {
+    queryInput.value = '';
+    if (active !== 'story') { active = 'story'; render(); }
+    else render();
+    setTimeout(() => window.print(), 120);
+  });
+
+  document.querySelector('#btnNotesJump').addEventListener('click', () => {
+    active = 'notes';
+    queryInput.value = '';
+    ins.hidden = true;
+    render();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !ins.hidden) {
+      ins.hidden = true;
+      selectedId = '';
+      document.querySelectorAll('.node').forEach(n => n.setAttribute('aria-pressed', 'false'));
+    }
+  });
+
+  updateNotesBadge();
+  render();
+  </script>
+</body>
+</html>
